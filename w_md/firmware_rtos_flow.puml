@@ -1,0 +1,88 @@
+@startuml Firmware RTOS Flowchart
+'===============================================================
+' Firmware (ESP32-S3) - FreeRTOS / RTOS Algorithm Flowchart
+'===============================================================
+
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam shadowing false
+skinparam roundCorner 5
+
+title **Lưu đồ thuật toán RTOS - Firmware ESP32-S3**
+
+|#E3F2FD| BOOT |
+start
+:Arduino setup();
+:Init Serial + GPIO;
+:ConfigManager.begin();
+:Create IPC: cmdQueue, learnMutex;
+:Wire services (MQTT, OTA, IR);
+:Init WiFi + IR TX;
+:Create 5 FreeRTOS tasks;
+:vTaskDelete(NULL);
+note right
+  **Core Assignment**
+  Core 0: Net, System, OTA
+  Core 1: IrTx, IrLearn
+end note
+fork
+
+|#C8E6C9| NetTask |
+repeat
+  :networkService.loop();
+  if (WiFi OK?) then (yes)
+    :mqttService.loop();
+  endif
+  :vTaskDelay(50ms);
+repeat while (true) is (loop)
+
+fork again
+|#FFF9C4| IrTxTask |
+repeat
+  :xQueueReceive(cmdQueue);
+  if (raw_data?) then (yes)
+    :irSend.sendRaw();
+  else (no)
+    :irSend by protocol;
+  endif
+  :publishAck();
+repeat while (true) is (loop)
+
+fork again
+|#FFCCBC| IrLearnTask |
+repeat
+  if (learnState == WAITING?) then (yes)
+    :enableIRIn();
+    if (IR received?) then (yes)
+      :publishLearnResult();
+      :learnState = DISABLED;
+    elseif (timeout?) then (yes)
+      :learnState = TIMEOUT;
+    endif
+  else (DISABLED)
+    :vTaskDelay(100ms);
+  endif
+repeat while (true) is (loop)
+
+fork again
+|#E1BEE7| OtaTask |
+repeat
+  :otaService.loop();
+  :vTaskDelay(500ms);
+repeat while (true) is (loop)
+
+fork again
+|#B2DFDB| SystemTask |
+repeat
+  :Read wifiOk, mqttOk;
+  :FSM + LED pattern;
+  if (MQTT lost > 5min?) then (yes)
+    :ESP.restart();
+  endif
+  :vTaskDelay(100ms);
+repeat while (true) is (loop)
+
+end fork
+stop
+@enduml

@@ -1,0 +1,113 @@
+@startuml ESP32 Smart IR Hub - Software Architecture
+'===============================================================
+' ESP32-S3 SMART IR HUB - SOFTWARE ARCHITECTURE
+' Ultra Compact Layout
+'===============================================================
+
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam roundCorner 5
+skinparam shadowing false
+skinparam padding 1
+skinparam ranksep 5
+skinparam nodesep 5
+top to bottom direction
+skinparam rectangle {
+    BorderThickness 1
+    Padding 3
+}
+
+title **ESP32-S3 Smart IR Hub - Kiến trúc Phần mềm**
+
+' ==================== FSM (Finite State Machine) ====================
+rectangle "**🔄 FSM**" as FSM #FBE9E7 {
+    rectangle "BOOT → WIFI → MQTT → RUN ⟷ LEARN | OTA" as FSMStates #FFCCBC
+}
+
+' ==================== APPLICATION SERVICES ====================
+rectangle "**📦 Application Services**" as AppServices #FFF59D {
+    together {
+        rectangle "MqttService" as MqttService #FFF176
+        rectangle "IrService" as IrService #FFF176
+        rectangle "NetworkService" as NetworkService #FFF176
+        rectangle "OtaService" as OtaService #FFF176
+        rectangle "ConfigManager" as ConfigManager #FFF176
+    }
+}
+
+' ==================== FreeRTOS ====================
+rectangle "**⚙️ FreeRTOS**" as FREERTOS #4CAF50 {
+    together {
+        rectangle "Scheduler" as Scheduler #81C784
+        rectangle "NetTask" as NetTask #81C784
+        rectangle "IrTxTask" as IrTxTask #81C784
+        rectangle "IrLearnTask" as IrLearnTask #81C784
+        rectangle "OtaTask" as OtaTask #81C784
+        rectangle "SystemTask" as SystemTask #81C784
+    }
+    together {
+        rectangle "Queue" as Queue #A5D6A7
+        rectangle "Semaphore" as Semaphore #A5D6A7
+    }
+}
+
+' ==================== ARDUINO FRAMEWORK (layered below FreeRTOS) ====================
+rectangle "**🛠️ Arduino Framework**" as ARDUINO #EC407A {
+    rectangle "WiFi | PubSubClient | IRremoteESP8266 | ArduinoJson | Preferences | HTTPClient | Update" as Libs #F48FB1
+}
+
+' ==================== PERIPHERALS ====================
+rectangle "**🔧 Peripherals:** IR_TX(12) | IR_RX(14) | WiFi | NVS | LED(4) | RST_BTN(16)" as PERIPHERALS #757575
+
+' ==================== HARDWARE ====================
+rectangle "**🖥️ Hardware:** ESP32-S3 240MHz | Flash 16MB | PSRAM 8MB" as HARDWARE #B0BEC5
+
+' ==================== CONNECTIONS ====================
+' Vertical layout enforcement
+FSM -[hidden]down-> AppServices
+AppServices -[hidden]down-> FREERTOS
+FREERTOS -[hidden]down-> ARDUINO
+ARDUINO -[hidden]down-> PERIPHERALS
+PERIPHERALS -[hidden]down-> HARDWARE
+
+' Functional connections
+FSM -[#E64A19,thickness=2]-> AppServices
+
+MqttService -[#388E3C]-> NetTask
+IrService -[#388E3C]-> IrTxTask
+IrService -[#388E3C]-> IrLearnTask
+OtaService -[#388E3C]-> OtaTask
+NetTask -[#1B5E20]-> Queue
+IrLearnTask -[#1B5E20]-> Semaphore
+
+FREERTOS -[#E91E63,thickness=2]-> ARDUINO
+ARDUINO -[#546E7A,thickness=2]-> PERIPHERALS
+PERIPHERALS -[#78909C,thickness=2]-> HARDWARE
+
+' ==================== NOTE ====================
+note right of AppServices
+  **MQTT Topics:**
+  cmd/send, cmd/send_raw
+  cmd/learn_start, cmd/learn_stop
+  cmd/ota
+  tele/ack, tele/learn_result
+  tele/status, tele/ota_ack
+  
+  **IR Protocols:**
+  NEC, Sony, Panasonic, LG
+  Samsung, Daikin, Gree...
+end note
+
+' ==================== LEGEND ====================
+legend bottom
+    |= Color |= Layer |
+    | <#FBE9E7> | FSM |
+    | <#FFF59D> | App Services |
+    | <#4CAF50> | FreeRTOS |
+    | <#EC407A> | Arduino |
+    | <#757575> | Peripherals |
+    | <#B0BEC5> | Hardware |
+endlegend
+
+@enduml

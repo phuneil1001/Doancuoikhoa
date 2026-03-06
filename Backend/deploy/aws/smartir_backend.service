@@ -1,0 +1,17 @@
+[Unit]
+Description=SmartIR backend service
+After=network.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/home/ec2-user/Backend
+Environment=DB_PATH=/home/ec2-user/Backend/smartir.db
+Environment=AUTO_INIT_DB=1
+Environment=AUTO_START_MQTT=1
+Environment=AUTO_BOOTSTRAP=1
+ExecStart=/home/ec2-user/Backend/venv/bin/gunicorn -w 1 --threads 4 -b 127.0.0.1:8000 app:app
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

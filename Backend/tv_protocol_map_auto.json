@@ -1,0 +1,593 @@
+{
+  "generated_at": "2026-02-08T11:43:33.937283+00:00",
+  "summary": {
+    "brands": 14,
+    "protocols": 16,
+    "evidence_rows": 139
+  },
+  "rules": {
+    "strict": "Model mentions TV/television and does not look like A/C.",
+    "candidate": "Model looks AV/remote-like (soundbar/projector/remote/etc.), not A/C, and protocol passes candidate filter."
+  },
+  "nbits_hints": {
+    "AIWA_RC_T501": 15,
+    "BOSE": 32,
+    "DENON": 15,
+    "JVC": 16,
+    "LG": 32,
+    "LG2": 28,
+    "METZ": 32,
+    "MITSUBISHI": 16,
+    "MITSUBISHI2": 16,
+    "NEC": 32,
+    "NIKAI": 24,
+    "PANASONIC": 48,
+    "PIONEER": 64,
+    "RC5": 13,
+    "RC6": 20,
+    "SAMSUNG": 32,
+    "SAMSUNG36": 36,
+    "SANYO": 12,
+    "SHARP": 15,
+    "SONY": 12,
+    "SONY_38K": 12
+  },
+  "brands": [
+    {
+      "brand": "Bose",
+      "protocols": [
+        "BOSE"
+      ],
+      "strict_protocols": [
+        "BOSE"
+      ],
+      "candidate_protocols": [],
+      "default_protocol": "BOSE",
+      "default_nbits_hint": 32,
+      "evidence": [
+        {
+          "protocol": "BOSE",
+          "model": "Bose TV Speaker",
+          "source": "ir_Bose.cpp:10",
+          "confidence": "strict"
+        }
+      ]
+    },
+    {
+      "brand": "Denon",
+      "protocols": [
+        "DENON"
+      ],
+      "strict_protocols": [],
+      "candidate_protocols": [
+        "DENON"
+      ],
+      "default_protocol": "DENON",
+      "default_nbits_hint": 15,
+      "evidence": [
+        {
+          "protocol": "DENON",
+          "model": "AVR-3801 A/V Receiver (probably)",
+          "source": "ir_Denon.cpp:11",
+          "confidence": "candidate"
+        }
+      ]
+    },
+    {
+      "brand": "JVC",
+      "protocols": [
+        "JVC"
+      ],
+      "strict_protocols": [],
+      "candidate_protocols": [
+        "JVC"
+      ],
+      "default_protocol": "JVC",
+      "default_nbits_hint": 16,
+      "evidence": [
+        {
+          "protocol": "JVC",
+          "model": "PTU94023B remote",
+          "source": "ir_JVC.cpp:11",
+          "confidence": "candidate"
+        }
+      ]
+    },
+    {
+      "brand": "LG",
+      "protocols": [
+        "LG",
+        "LG2"
+      ],
+      "strict_protocols": [],
+      "candidate_protocols": [
+        "LG",
+        "LG2"
+      ],
+      "default_protocol": "LG",
+      "default_nbits_hint": 32,
+      "evidence": [
+        {
+          "protocol": "LG",
+          "model": "6711A20083V remote (LG - LG6711A20083V)",
+          "source": "ir_LG.h:9",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "LG",
+          "model": "TS-H122ERM1 remote (LG - LG6711A20083V)",
+          "source": "ir_LG.h:10",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "LG2",
+          "model": "AKB74395308 remote (LG2)",
+          "source": "ir_LG.h:11",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "LG2",
+          "model": "AKB75215403 remote (LG2)",
+          "source": "ir_LG.h:13",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "LG2",
+          "model": "AKB74955603 remote (LG2 - AKB74955603)",
+          "source": "ir_LG.h:14",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "LG2",
+          "model": "AKB73757604 remote (LG2 - AKB73757604)",
+          "source": "ir_LG.h:18",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "LG2",
+          "model": "AKB73315611 remote (LG2 - AKB74955603)",
+          "source": "ir_LG.h:19",
+          "confidence": "candidate"
+        }
+      ]
+    },
+    {
+      "brand": "Metz",
+      "protocols": [
+        "METZ"
+      ],
+      "strict_protocols": [
+        "METZ"
+      ],
+      "candidate_protocols": [],
+      "default_protocol": "METZ",
+      "default_nbits_hint": 32,
+      "evidence": [
+        {
+          "protocol": "METZ",
+          "model": "CH610 TV",
+          "source": "ir_Metz.cpp:10",
+          "confidence": "strict"
+        },
+        {
+          "protocol": "METZ",
+          "model": "RM16 remote",
+          "source": "ir_Metz.cpp:7",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "METZ",
+          "model": "RM17 remote",
+          "source": "ir_Metz.cpp:8",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "METZ",
+          "model": "RM19 remote",
+          "source": "ir_Metz.cpp:9",
+          "confidence": "candidate"
+        }
+      ]
+    },
+    {
+      "brand": "Mitsubishi",
+      "protocols": [
+        "MITSUBISHI",
+        "MITSUBISHI2"
+      ],
+      "strict_protocols": [
+        "MITSUBISHI"
+      ],
+      "candidate_protocols": [
+        "MITSUBISHI2"
+      ],
+      "default_protocol": "MITSUBISHI",
+      "default_nbits_hint": 16,
+      "evidence": [
+        {
+          "protocol": "MITSUBISHI",
+          "model": "TV (MITSUBISHI)",
+          "source": "ir_Mitsubishi.h:21",
+          "confidence": "strict"
+        },
+        {
+          "protocol": "MITSUBISHI",
+          "model": "KM14A 0179213 remote",
+          "source": "ir_Mitsubishi.h:24",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "MITSUBISHI2",
+          "model": "HC3000 Projector (MITSUBISHI2)",
+          "source": "ir_Mitsubishi.h:22",
+          "confidence": "candidate"
+        }
+      ]
+    },
+    {
+      "brand": "Nikai",
+      "protocols": [
+        "NIKAI"
+      ],
+      "strict_protocols": [
+        "NIKAI"
+      ],
+      "candidate_protocols": [],
+      "default_protocol": "NIKAI",
+      "default_nbits_hint": 24,
+      "evidence": [
+        {
+          "protocol": "NIKAI",
+          "model": "Unknown LCD TV",
+          "source": "ir_Nikai.cpp:9",
+          "confidence": "strict"
+        }
+      ]
+    },
+    {
+      "brand": "Panasonic",
+      "protocols": [
+        "PANASONIC"
+      ],
+      "strict_protocols": [
+        "PANASONIC"
+      ],
+      "candidate_protocols": [],
+      "default_protocol": "PANASONIC",
+      "default_nbits_hint": 48,
+      "evidence": [
+        {
+          "protocol": "PANASONIC",
+          "model": "TV (PANASONIC)",
+          "source": "ir_Panasonic.h:8",
+          "confidence": "strict"
+        }
+      ]
+    },
+    {
+      "brand": "Pioneer",
+      "protocols": [
+        "PIONEER"
+      ],
+      "strict_protocols": [],
+      "candidate_protocols": [
+        "PIONEER"
+      ],
+      "default_protocol": "PIONEER",
+      "default_nbits_hint": 64,
+      "evidence": [
+        {
+          "protocol": "PIONEER",
+          "model": "VSX-324 AV Receiver",
+          "source": "ir_Pioneer.cpp:16",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "PIONEER",
+          "model": "AXD7690 Remote",
+          "source": "ir_Pioneer.cpp:17",
+          "confidence": "candidate"
+        }
+      ]
+    },
+    {
+      "brand": "Samsung",
+      "protocols": [
+        "SAMSUNG",
+        "SAMSUNG36"
+      ],
+      "strict_protocols": [
+        "SAMSUNG"
+      ],
+      "candidate_protocols": [
+        "SAMSUNG36"
+      ],
+      "default_protocol": "SAMSUNG",
+      "default_nbits_hint": 32,
+      "evidence": [
+        {
+          "protocol": "SAMSUNG",
+          "model": "UA55H6300 TV (SAMSUNG)",
+          "source": "ir_Samsung.h:13",
+          "confidence": "strict"
+        },
+        {
+          "protocol": "SAMSUNG",
+          "model": "BN59-01178B TV remote (SAMSUNG)",
+          "source": "ir_Samsung.h:14",
+          "confidence": "strict"
+        },
+        {
+          "protocol": "SAMSUNG",
+          "model": "UE40K5510AUXRU TV (SAMSUNG)",
+          "source": "ir_Samsung.h:15",
+          "confidence": "strict"
+        },
+        {
+          "protocol": "SAMSUNG",
+          "model": "DB63-03556X003 remote",
+          "source": "ir_Samsung.h:16",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "SAMSUNG",
+          "model": "DB93-16761C remote",
+          "source": "ir_Samsung.h:17",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "SAMSUNG",
+          "model": "IEC-R03 remote",
+          "source": "ir_Samsung.h:18",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "SAMSUNG36",
+          "model": "AK59-00167A Bluray remote (SAMSUNG36)",
+          "source": "ir_Samsung.h:19",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "SAMSUNG36",
+          "model": "AH59-02692E Soundbar remote (SAMSUNG36)",
+          "source": "ir_Samsung.h:20",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "SAMSUNG36",
+          "model": "HW-J551 Soundbar (SAMSUNG36)",
+          "source": "ir_Samsung.h:21",
+          "confidence": "candidate"
+        }
+      ]
+    },
+    {
+      "brand": "Sharp",
+      "protocols": [
+        "SHARP"
+      ],
+      "strict_protocols": [
+        "SHARP"
+      ],
+      "candidate_protocols": [],
+      "default_protocol": "SHARP",
+      "default_nbits_hint": 15,
+      "evidence": [
+        {
+          "protocol": "SHARP",
+          "model": "LC-52D62U TV",
+          "source": "ir_Sharp.h:16",
+          "confidence": "strict"
+        },
+        {
+          "protocol": "KELVINATOR",
+          "model": "YB1FA remote",
+          "source": "ir_Kelvinator.h:18",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "SHARP",
+          "model": "CRMC-A907 JBEZ remote (A907)",
+          "source": "ir_Sharp.h:19",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "SHARP",
+          "model": "CRMC-A903JBEZ remote (A903)",
+          "source": "ir_Sharp.h:22",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "SHARP",
+          "model": "CRMC-820 JBEZ remote (A903)",
+          "source": "ir_Sharp.h:24",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "SHARP",
+          "model": "CRMC-A705 JBEZ remote (A705)",
+          "source": "ir_Sharp.h:25",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "SHARP",
+          "model": "CRMC-A863 JBEZ remote (A903)",
+          "source": "ir_Sharp.h:27",
+          "confidence": "candidate"
+        }
+      ]
+    },
+    {
+      "brand": "Sony",
+      "protocols": [
+        "SONY"
+      ],
+      "strict_protocols": [],
+      "candidate_protocols": [
+        "SONY"
+      ],
+      "default_protocol": "SONY",
+      "default_nbits_hint": 12,
+      "evidence": [
+        {
+          "protocol": "SONY",
+          "model": "HT-CT380 Soundbar (Uses 38kHz & 3 repeats)",
+          "source": "ir_Sony.cpp:13",
+          "confidence": "candidate"
+        },
+        {
+          "protocol": "SONY",
+          "model": "HT-SF150 Soundbar (Uses 38kHz & 3 repeats)",
+          "source": "ir_Sony.cpp:14",
+          "confidence": "candidate"
+        }
+      ]
+    },
+    {
+      "brand": "Tanix",
+      "protocols": [
+        "NEC"
+      ],
+      "strict_protocols": [
+        "NEC"
+      ],
+      "candidate_protocols": [],
+      "default_protocol": "NEC",
+      "default_nbits_hint": 32,
+      "evidence": [
+        {
+          "protocol": "NEC",
+          "model": "TX3 mini Android TV Box",
+          "source": "ir_NEC.h:18",
+          "confidence": "strict"
+        }
+      ]
+    },
+    {
+      "brand": "Toshiba",
+      "protocols": [
+        "NEC"
+      ],
+      "strict_protocols": [
+        "NEC"
+      ],
+      "candidate_protocols": [],
+      "default_protocol": "NEC",
+      "default_nbits_hint": 32,
+      "evidence": [
+        {
+          "protocol": "NEC",
+          "model": "42TL838 LCD TV",
+          "source": "ir_NEC.h:13",
+          "confidence": "strict"
+        },
+        {
+          "protocol": "COOLIX",
+          "model": "WH-E1YE remote",
+          "source": "ir_Coolix.h:26",
+          "confidence": "candidate"
+        }
+      ]
+    }
+  ],
+  "protocol_index": [
+    {
+      "protocol": "BOSE",
+      "brands": [
+        "Bose"
+      ]
+    },
+    {
+      "protocol": "DENON",
+      "brands": [
+        "Denon"
+      ]
+    },
+    {
+      "protocol": "JVC",
+      "brands": [
+        "JVC"
+      ]
+    },
+    {
+      "protocol": "LG",
+      "brands": [
+        "LG"
+      ]
+    },
+    {
+      "protocol": "LG2",
+      "brands": [
+        "LG"
+      ]
+    },
+    {
+      "protocol": "METZ",
+      "brands": [
+        "Metz"
+      ]
+    },
+    {
+      "protocol": "MITSUBISHI",
+      "brands": [
+        "Mitsubishi"
+      ]
+    },
+    {
+      "protocol": "MITSUBISHI2",
+      "brands": [
+        "Mitsubishi"
+      ]
+    },
+    {
+      "protocol": "NEC",
+      "brands": [
+        "Tanix",
+        "Toshiba"
+      ]
+    },
+    {
+      "protocol": "NIKAI",
+      "brands": [
+        "Nikai"
+      ]
+    },
+    {
+      "protocol": "PANASONIC",
+      "brands": [
+        "Panasonic"
+      ]
+    },
+    {
+      "protocol": "PIONEER",
+      "brands": [
+        "Pioneer"
+      ]
+    },
+    {
+      "protocol": "SAMSUNG",
+      "brands": [
+        "Samsung"
+      ]
+    },
+    {
+      "protocol": "SAMSUNG36",
+      "brands": [
+        "Samsung"
+      ]
+    },
+    {
+      "protocol": "SHARP",
+      "brands": [
+        "Sharp"
+      ]
+    },
+    {
+      "protocol": "SONY",
+      "brands": [
+        "Sony"
+      ]
+    }
+  ],
+  "source_dir": "C:\\Users\\phupr\\Desktop\\Project1_full\\preset_data\\src"
+}

@@ -1,0 +1,1680 @@
+{
+  "protocol": "COOLIX",
+  "type": "value",
+  "nbits": 24,
+  "freq_khz": 38,
+  "repeat": 0,
+  "brands": [
+    "Casper",
+    "Beko",
+    "Midea(Coolix)",
+    "TCL(Coolix)"
+  ],
+  "modes": {
+    "cool": 0,
+    "dry": 1,
+    "auto": 2,
+    "heat": 3,
+    "fan": 4
+  },
+  "fans": {
+    "auto": 5,
+    "auto0": 0,
+    "max": 1,
+    "med": 2,
+    "min": 4
+  },
+  "temp_range": {
+    "min": 17,
+    "max": 30
+  },
+  "special_commands": {
+    "power_off": {
+      "label_vi": "Tắt nguồn",
+      "value": "0xB27BE0"
+    },
+    "swing_toggle": {
+      "label_vi": "Đảo gió (toggle)",
+      "value": "0xB26BE0"
+    },
+    "sleep_toggle": {
+      "label_vi": "Ngủ (toggle)",
+      "value": "0xB2E003"
+    },
+    "turbo_toggle": {
+      "label_vi": "Turbo (toggle)",
+      "value": "0xB5F5A2"
+    },
+    "led_toggle": {
+      "label_vi": "LED (toggle)",
+      "value": "0xB5F5A5"
+    },
+    "clean_toggle": {
+      "label_vi": "Tự vệ sinh (toggle)",
+      "value": "0xB5F5AA"
+    },
+    "fan_mode": {
+      "label_vi": "Chế độ quạt",
+      "value": "0xB2BFE4"
+    }
+  },
+  "swing_v_positions": {},
+  "swing_h_positions": {},
+  "features": {
+    "power": {
+      "label_vi": "Nguồn",
+      "type": "bool",
+      "setter": "setPower",
+      "values": {
+        "on": true,
+        "off": false
+      }
+    },
+    "swing_v_toggle": {
+      "label_vi": "Đảo gió dọc (toggle)",
+      "type": "toggle_command",
+      "setter": "setSwing",
+      "value": "0xb26be0"
+    },
+    "sleep": {
+      "label_vi": "Chế độ ngủ",
+      "type": "toggle_command",
+      "setter": "setSleep",
+      "value": "0xb2e003"
+    },
+    "turbo": {
+      "label_vi": "Turbo",
+      "type": "toggle_command",
+      "setter": "setTurbo",
+      "value": "0xb5f5a2"
+    },
+    "light": {
+      "label_vi": "Đèn LED",
+      "type": "toggle_command",
+      "setter": "setLed",
+      "value": "0xb5f5a5"
+    },
+    "clean": {
+      "label_vi": "Tự vệ sinh",
+      "type": "toggle_command",
+      "setter": "setClean",
+      "value": "0xb5f5aa"
+    },
+    "zone_follow": {
+      "label_vi": "Theo vùng",
+      "type": "bool",
+      "setter": "setZoneFollow",
+      "values": {
+        "on": true,
+        "off": false
+      }
+    },
+    "sensor_temp": {
+      "label_vi": "Cảm biến nhiệt",
+      "type": "range",
+      "setter": "setSensorTemp",
+      "min": 0,
+      "max": 30,
+      "unit": "°C"
+    }
+  },
+  "commands": {
+    "cool_17c_fan_auto": {
+      "label_vi": "Làm lạnh 17°C Gió Tự động",
+      "mode": "cool",
+      "temp": 17,
+      "fan": "auto",
+      "mode_value": 0,
+      "fan_value": 5,
+      "value": "0xb20f14"
+    },
+    "cool_17c_fan_auto0": {
+      "label_vi": "Làm lạnh 17°C Gió Tự động",
+      "mode": "cool",
+      "temp": 17,
+      "fan": "auto0",
+      "mode_value": 0,
+      "fan_value": 0,
+      "value": "0xb20f00"
+    },
+    "cool_17c_fan_max": {
+      "label_vi": "Làm lạnh 17°C Gió Mạnh nhất",
+      "mode": "cool",
+      "temp": 17,
+      "fan": "max",
+      "mode_value": 0,
+      "fan_value": 1,
+      "value": "0xb20f04"
+    },
+    "cool_17c_fan_med": {
+      "label_vi": "Làm lạnh 17°C Gió Vừa",
+      "mode": "cool",
+      "temp": 17,
+      "fan": "med",
+      "mode_value": 0,
+      "fan_value": 2,
+      "value": "0xb20f08"
+    },
+    "cool_17c_fan_min": {
+      "label_vi": "Làm lạnh 17°C Gió Nhẹ nhất",
+      "mode": "cool",
+      "temp": 17,
+      "fan": "min",
+      "mode_value": 0,
+      "fan_value": 4,
+      "value": "0xb20f10"
+    },
+    "cool_18c_fan_auto": {
+      "label_vi": "Làm lạnh 18°C Gió Tự động",
+      "mode": "cool",
+      "temp": 18,
+      "fan": "auto",
+      "mode_value": 0,
+      "fan_value": 5,
+      "value": "0xb20f34"
+    },
+    "cool_18c_fan_auto0": {
+      "label_vi": "Làm lạnh 18°C Gió Tự động",
+      "mode": "cool",
+      "temp": 18,
+      "fan": "auto0",
+      "mode_value": 0,
+      "fan_value": 0,
+      "value": "0xb20f20"
+    },
+    "cool_18c_fan_max": {
+      "label_vi": "Làm lạnh 18°C Gió Mạnh nhất",
+      "mode": "cool",
+      "temp": 18,
+      "fan": "max",
+      "mode_value": 0,
+      "fan_value": 1,
+      "value": "0xb20f24"
+    },
+    "cool_18c_fan_med": {
+      "label_vi": "Làm lạnh 18°C Gió Vừa",
+      "mode": "cool",
+      "temp": 18,
+      "fan": "med",
+      "mode_value": 0,
+      "fan_value": 2,
+      "value": "0xb20f28"
+    },
+    "cool_18c_fan_min": {
+      "label_vi": "Làm lạnh 18°C Gió Nhẹ nhất",
+      "mode": "cool",
+      "temp": 18,
+      "fan": "min",
+      "mode_value": 0,
+      "fan_value": 4,
+      "value": "0xb20f30"
+    },
+    "cool_19c_fan_auto": {
+      "label_vi": "Làm lạnh 19°C Gió Tự động",
+      "mode": "cool",
+      "temp": 19,
+      "fan": "auto",
+      "mode_value": 0,
+      "fan_value": 5,
+      "value": "0xb20f74"
+    },
+    "cool_19c_fan_auto0": {
+      "label_vi": "Làm lạnh 19°C Gió Tự động",
+      "mode": "cool",
+      "temp": 19,
+      "fan": "auto0",
+      "mode_value": 0,
+      "fan_value": 0,
+      "value": "0xb20f60"
+    },
+    "cool_19c_fan_max": {
+      "label_vi": "Làm lạnh 19°C Gió Mạnh nhất",
+      "mode": "cool",
+      "temp": 19,
+      "fan": "max",
+      "mode_value": 0,
+      "fan_value": 1,
+      "value": "0xb20f64"
+    },
+    "cool_19c_fan_med": {
+      "label_vi": "Làm lạnh 19°C Gió Vừa",
+      "mode": "cool",
+      "temp": 19,
+      "fan": "med",
+      "mode_value": 0,
+      "fan_value": 2,
+      "value": "0xb20f68"
+    },
+    "cool_19c_fan_min": {
+      "label_vi": "Làm lạnh 19°C Gió Nhẹ nhất",
+      "mode": "cool",
+      "temp": 19,
+      "fan": "min",
+      "mode_value": 0,
+      "fan_value": 4,
+      "value": "0xb20f70"
+    },
+    "cool_20c_fan_auto": {
+      "label_vi": "Làm lạnh 20°C Gió Tự động",
+      "mode": "cool",
+      "temp": 20,
+      "fan": "auto",
+      "mode_value": 0,
+      "fan_value": 5,
+      "value": "0xb20f54"
+    },
+    "cool_20c_fan_auto0": {
+      "label_vi": "Làm lạnh 20°C Gió Tự động",
+      "mode": "cool",
+      "temp": 20,
+      "fan": "auto0",
+      "mode_value": 0,
+      "fan_value": 0,
+      "value": "0xb20f40"
+    },
+    "cool_20c_fan_max": {
+      "label_vi": "Làm lạnh 20°C Gió Mạnh nhất",
+      "mode": "cool",
+      "temp": 20,
+      "fan": "max",
+      "mode_value": 0,
+      "fan_value": 1,
+      "value": "0xb20f44"
+    },
+    "cool_20c_fan_med": {
+      "label_vi": "Làm lạnh 20°C Gió Vừa",
+      "mode": "cool",
+      "temp": 20,
+      "fan": "med",
+      "mode_value": 0,
+      "fan_value": 2,
+      "value": "0xb20f48"
+    },
+    "cool_20c_fan_min": {
+      "label_vi": "Làm lạnh 20°C Gió Nhẹ nhất",
+      "mode": "cool",
+      "temp": 20,
+      "fan": "min",
+      "mode_value": 0,
+      "fan_value": 4,
+      "value": "0xb20f50"
+    },
+    "cool_21c_fan_auto": {
+      "label_vi": "Làm lạnh 21°C Gió Tự động",
+      "mode": "cool",
+      "temp": 21,
+      "fan": "auto",
+      "mode_value": 0,
+      "fan_value": 5,
+      "value": "0xb21e54"
+    },
+    "cool_21c_fan_auto0": {
+      "label_vi": "Làm lạnh 21°C Gió Tự động",
+      "mode": "cool",
+      "temp": 21,
+      "fan": "auto0",
+      "mode_value": 0,
+      "fan_value": 0,
+      "value": "0xb21e40"
+    },
+    "cool_21c_fan_max": {
+      "label_vi": "Làm lạnh 21°C Gió Mạnh nhất",
+      "mode": "cool",
+      "temp": 21,
+      "fan": "max",
+      "mode_value": 0,
+      "fan_value": 1,
+      "value": "0xb21e44"
+    },
+    "cool_21c_fan_med": {
+      "label_vi": "Làm lạnh 21°C Gió Vừa",
+      "mode": "cool",
+      "temp": 21,
+      "fan": "med",
+      "mode_value": 0,
+      "fan_value": 2,
+      "value": "0xb21e48"
+    },
+    "cool_21c_fan_min": {
+      "label_vi": "Làm lạnh 21°C Gió Nhẹ nhất",
+      "mode": "cool",
+      "temp": 21,
+      "fan": "min",
+      "mode_value": 0,
+      "fan_value": 4,
+      "value": "0xb21e50"
+    },
+    "cool_22c_fan_auto": {
+      "label_vi": "Làm lạnh 22°C Gió Tự động",
+      "mode": "cool",
+      "temp": 22,
+      "fan": "auto",
+      "mode_value": 0,
+      "fan_value": 5,
+      "value": "0xb21e74"
+    },
+    "cool_22c_fan_auto0": {
+      "label_vi": "Làm lạnh 22°C Gió Tự động",
+      "mode": "cool",
+      "temp": 22,
+      "fan": "auto0",
+      "mode_value": 0,
+      "fan_value": 0,
+      "value": "0xb21e60"
+    },
+    "cool_22c_fan_max": {
+      "label_vi": "Làm lạnh 22°C Gió Mạnh nhất",
+      "mode": "cool",
+      "temp": 22,
+      "fan": "max",
+      "mode_value": 0,
+      "fan_value": 1,
+      "value": "0xb21e64"
+    },
+    "cool_22c_fan_med": {
+      "label_vi": "Làm lạnh 22°C Gió Vừa",
+      "mode": "cool",
+      "temp": 22,
+      "fan": "med",
+      "mode_value": 0,
+      "fan_value": 2,
+      "value": "0xb21e68"
+    },
+    "cool_22c_fan_min": {
+      "label_vi": "Làm lạnh 22°C Gió Nhẹ nhất",
+      "mode": "cool",
+      "temp": 22,
+      "fan": "min",
+      "mode_value": 0,
+      "fan_value": 4,
+      "value": "0xb21e70"
+    },
+    "cool_23c_fan_auto": {
+      "label_vi": "Làm lạnh 23°C Gió Tự động",
+      "mode": "cool",
+      "temp": 23,
+      "fan": "auto",
+      "mode_value": 0,
+      "fan_value": 5,
+      "value": "0xb21e34"
+    },
+    "cool_23c_fan_auto0": {
+      "label_vi": "Làm lạnh 23°C Gió Tự động",
+      "mode": "cool",
+      "temp": 23,
+      "fan": "auto0",
+      "mode_value": 0,
+      "fan_value": 0,
+      "value": "0xb21e20"
+    },
+    "cool_23c_fan_max": {
+      "label_vi": "Làm lạnh 23°C Gió Mạnh nhất",
+      "mode": "cool",
+      "temp": 23,
+      "fan": "max",
+      "mode_value": 0,
+      "fan_value": 1,
+      "value": "0xb21e24"
+    },
+    "cool_23c_fan_med": {
+      "label_vi": "Làm lạnh 23°C Gió Vừa",
+      "mode": "cool",
+      "temp": 23,
+      "fan": "med",
+      "mode_value": 0,
+      "fan_value": 2,
+      "value": "0xb21e28"
+    },
+    "cool_23c_fan_min": {
+      "label_vi": "Làm lạnh 23°C Gió Nhẹ nhất",
+      "mode": "cool",
+      "temp": 23,
+      "fan": "min",
+      "mode_value": 0,
+      "fan_value": 4,
+      "value": "0xb21e30"
+    },
+    "cool_24c_fan_auto": {
+      "label_vi": "Làm lạnh 24°C Gió Tự động",
+      "mode": "cool",
+      "temp": 24,
+      "fan": "auto",
+      "mode_value": 0,
+      "fan_value": 5,
+      "value": "0xb21e14"
+    },
+    "cool_24c_fan_auto0": {
+      "label_vi": "Làm lạnh 24°C Gió Tự động",
+      "mode": "cool",
+      "temp": 24,
+      "fan": "auto0",
+      "mode_value": 0,
+      "fan_value": 0,
+      "value": "0xb21e00"
+    },
+    "cool_24c_fan_max": {
+      "label_vi": "Làm lạnh 24°C Gió Mạnh nhất",
+      "mode": "cool",
+      "temp": 24,
+      "fan": "max",
+      "mode_value": 0,
+      "fan_value": 1,
+      "value": "0xb21e04"
+    },
+    "cool_24c_fan_med": {
+      "label_vi": "Làm lạnh 24°C Gió Vừa",
+      "mode": "cool",
+      "temp": 24,
+      "fan": "med",
+      "mode_value": 0,
+      "fan_value": 2,
+      "value": "0xb21e08"
+    },
+    "cool_24c_fan_min": {
+      "label_vi": "Làm lạnh 24°C Gió Nhẹ nhất",
+      "mode": "cool",
+      "temp": 24,
+      "fan": "min",
+      "mode_value": 0,
+      "fan_value": 4,
+      "value": "0xb21e10"
+    },
+    "cool_25c_fan_auto": {
+      "label_vi": "Làm lạnh 25°C Gió Tự động",
+      "mode": "cool",
+      "temp": 25,
+      "fan": "auto",
+      "mode_value": 0,
+      "fan_value": 5,
+      "value": "0xb23c14"
+    },
+    "cool_25c_fan_auto0": {
+      "label_vi": "Làm lạnh 25°C Gió Tự động",
+      "mode": "cool",
+      "temp": 25,
+      "fan": "auto0",
+      "mode_value": 0,
+      "fan_value": 0,
+      "value": "0xb23c00"
+    },
+    "cool_25c_fan_max": {
+      "label_vi": "Làm lạnh 25°C Gió Mạnh nhất",
+      "mode": "cool",
+      "temp": 25,
+      "fan": "max",
+      "mode_value": 0,
+      "fan_value": 1,
+      "value": "0xb23c04"
+    },
+    "cool_25c_fan_med": {
+      "label_vi": "Làm lạnh 25°C Gió Vừa",
+      "mode": "cool",
+      "temp": 25,
+      "fan": "med",
+      "mode_value": 0,
+      "fan_value": 2,
+      "value": "0xb23c08"
+    },
+    "cool_25c_fan_min": {
+      "label_vi": "Làm lạnh 25°C Gió Nhẹ nhất",
+      "mode": "cool",
+      "temp": 25,
+      "fan": "min",
+      "mode_value": 0,
+      "fan_value": 4,
+      "value": "0xb23c10"
+    },
+    "cool_26c_fan_auto": {
+      "label_vi": "Làm lạnh 26°C Gió Tự động",
+      "mode": "cool",
+      "temp": 26,
+      "fan": "auto",
+      "mode_value": 0,
+      "fan_value": 5,
+      "value": "0xb23c34"
+    },
+    "cool_26c_fan_auto0": {
+      "label_vi": "Làm lạnh 26°C Gió Tự động",
+      "mode": "cool",
+      "temp": 26,
+      "fan": "auto0",
+      "mode_value": 0,
+      "fan_value": 0,
+      "value": "0xb23c20"
+    },
+    "cool_26c_fan_max": {
+      "label_vi": "Làm lạnh 26°C Gió Mạnh nhất",
+      "mode": "cool",
+      "temp": 26,
+      "fan": "max",
+      "mode_value": 0,
+      "fan_value": 1,
+      "value": "0xb23c24"
+    },
+    "cool_26c_fan_med": {
+      "label_vi": "Làm lạnh 26°C Gió Vừa",
+      "mode": "cool",
+      "temp": 26,
+      "fan": "med",
+      "mode_value": 0,
+      "fan_value": 2,
+      "value": "0xb23c28"
+    },
+    "cool_26c_fan_min": {
+      "label_vi": "Làm lạnh 26°C Gió Nhẹ nhất",
+      "mode": "cool",
+      "temp": 26,
+      "fan": "min",
+      "mode_value": 0,
+      "fan_value": 4,
+      "value": "0xb23c30"
+    },
+    "cool_27c_fan_auto": {
+      "label_vi": "Làm lạnh 27°C Gió Tự động",
+      "mode": "cool",
+      "temp": 27,
+      "fan": "auto",
+      "mode_value": 0,
+      "fan_value": 5,
+      "value": "0xb22d34"
+    },
+    "cool_27c_fan_auto0": {
+      "label_vi": "Làm lạnh 27°C Gió Tự động",
+      "mode": "cool",
+      "temp": 27,
+      "fan": "auto0",
+      "mode_value": 0,
+      "fan_value": 0,
+      "value": "0xb22d20"
+    },
+    "cool_27c_fan_max": {
+      "label_vi": "Làm lạnh 27°C Gió Mạnh nhất",
+      "mode": "cool",
+      "temp": 27,
+      "fan": "max",
+      "mode_value": 0,
+      "fan_value": 1,
+      "value": "0xb22d24"
+    },
+    "cool_27c_fan_med": {
+      "label_vi": "Làm lạnh 27°C Gió Vừa",
+      "mode": "cool",
+      "temp": 27,
+      "fan": "med",
+      "mode_value": 0,
+      "fan_value": 2,
+      "value": "0xb22d28"
+    },
+    "cool_27c_fan_min": {
+      "label_vi": "Làm lạnh 27°C Gió Nhẹ nhất",
+      "mode": "cool",
+      "temp": 27,
+      "fan": "min",
+      "mode_value": 0,
+      "fan_value": 4,
+      "value": "0xb22d30"
+    },
+    "cool_28c_fan_auto": {
+      "label_vi": "Làm lạnh 28°C Gió Tự động",
+      "mode": "cool",
+      "temp": 28,
+      "fan": "auto",
+      "mode_value": 0,
+      "fan_value": 5,
+      "value": "0xb22d14"
+    },
+    "cool_28c_fan_auto0": {
+      "label_vi": "Làm lạnh 28°C Gió Tự động",
+      "mode": "cool",
+      "temp": 28,
+      "fan": "auto0",
+      "mode_value": 0,
+      "fan_value": 0,
+      "value": "0xb22d00"
+    },
+    "cool_28c_fan_max": {
+      "label_vi": "Làm lạnh 28°C Gió Mạnh nhất",
+      "mode": "cool",
+      "temp": 28,
+      "fan": "max",
+      "mode_value": 0,
+      "fan_value": 1,
+      "value": "0xb22d04"
+    },
+    "cool_28c_fan_med": {
+      "label_vi": "Làm lạnh 28°C Gió Vừa",
+      "mode": "cool",
+      "temp": 28,
+      "fan": "med",
+      "mode_value": 0,
+      "fan_value": 2,
+      "value": "0xb22d08"
+    },
+    "cool_28c_fan_min": {
+      "label_vi": "Làm lạnh 28°C Gió Nhẹ nhất",
+      "mode": "cool",
+      "temp": 28,
+      "fan": "min",
+      "mode_value": 0,
+      "fan_value": 4,
+      "value": "0xb22d10"
+    },
+    "cool_29c_fan_auto": {
+      "label_vi": "Làm lạnh 29°C Gió Tự động",
+      "mode": "cool",
+      "temp": 29,
+      "fan": "auto",
+      "mode_value": 0,
+      "fan_value": 5,
+      "value": "0xb22d54"
+    },
+    "cool_29c_fan_auto0": {
+      "label_vi": "Làm lạnh 29°C Gió Tự động",
+      "mode": "cool",
+      "temp": 29,
+      "fan": "auto0",
+      "mode_value": 0,
+      "fan_value": 0,
+      "value": "0xb22d40"
+    },
+    "cool_29c_fan_max": {
+      "label_vi": "Làm lạnh 29°C Gió Mạnh nhất",
+      "mode": "cool",
+      "temp": 29,
+      "fan": "max",
+      "mode_value": 0,
+      "fan_value": 1,
+      "value": "0xb22d44"
+    },
+    "cool_29c_fan_med": {
+      "label_vi": "Làm lạnh 29°C Gió Vừa",
+      "mode": "cool",
+      "temp": 29,
+      "fan": "med",
+      "mode_value": 0,
+      "fan_value": 2,
+      "value": "0xb22d48"
+    },
+    "cool_29c_fan_min": {
+      "label_vi": "Làm lạnh 29°C Gió Nhẹ nhất",
+      "mode": "cool",
+      "temp": 29,
+      "fan": "min",
+      "mode_value": 0,
+      "fan_value": 4,
+      "value": "0xb22d50"
+    },
+    "cool_30c_fan_auto": {
+      "label_vi": "Làm lạnh 30°C Gió Tự động",
+      "mode": "cool",
+      "temp": 30,
+      "fan": "auto",
+      "mode_value": 0,
+      "fan_value": 5,
+      "value": "0xb22d74"
+    },
+    "cool_30c_fan_auto0": {
+      "label_vi": "Làm lạnh 30°C Gió Tự động",
+      "mode": "cool",
+      "temp": 30,
+      "fan": "auto0",
+      "mode_value": 0,
+      "fan_value": 0,
+      "value": "0xb22d60"
+    },
+    "cool_30c_fan_max": {
+      "label_vi": "Làm lạnh 30°C Gió Mạnh nhất",
+      "mode": "cool",
+      "temp": 30,
+      "fan": "max",
+      "mode_value": 0,
+      "fan_value": 1,
+      "value": "0xb22d64"
+    },
+    "cool_30c_fan_med": {
+      "label_vi": "Làm lạnh 30°C Gió Vừa",
+      "mode": "cool",
+      "temp": 30,
+      "fan": "med",
+      "mode_value": 0,
+      "fan_value": 2,
+      "value": "0xb22d68"
+    },
+    "cool_30c_fan_min": {
+      "label_vi": "Làm lạnh 30°C Gió Nhẹ nhất",
+      "mode": "cool",
+      "temp": 30,
+      "fan": "min",
+      "mode_value": 0,
+      "fan_value": 4,
+      "value": "0xb22d70"
+    },
+    "dry_17c_fan_auto": {
+      "label_vi": "Hút ẩm 17°C Gió Tự động",
+      "mode": "dry",
+      "temp": 17,
+      "fan": "auto",
+      "mode_value": 1,
+      "fan_value": 5,
+      "value": "0xb24b14"
+    },
+    "dry_18c_fan_auto": {
+      "label_vi": "Hút ẩm 18°C Gió Tự động",
+      "mode": "dry",
+      "temp": 18,
+      "fan": "auto",
+      "mode_value": 1,
+      "fan_value": 5,
+      "value": "0xb24b34"
+    },
+    "dry_19c_fan_auto": {
+      "label_vi": "Hút ẩm 19°C Gió Tự động",
+      "mode": "dry",
+      "temp": 19,
+      "fan": "auto",
+      "mode_value": 1,
+      "fan_value": 5,
+      "value": "0xb24b74"
+    },
+    "dry_20c_fan_auto": {
+      "label_vi": "Hút ẩm 20°C Gió Tự động",
+      "mode": "dry",
+      "temp": 20,
+      "fan": "auto",
+      "mode_value": 1,
+      "fan_value": 5,
+      "value": "0xb24b54"
+    },
+    "dry_21c_fan_auto": {
+      "label_vi": "Hút ẩm 21°C Gió Tự động",
+      "mode": "dry",
+      "temp": 21,
+      "fan": "auto",
+      "mode_value": 1,
+      "fan_value": 5,
+      "value": "0xb25a54"
+    },
+    "dry_22c_fan_auto": {
+      "label_vi": "Hút ẩm 22°C Gió Tự động",
+      "mode": "dry",
+      "temp": 22,
+      "fan": "auto",
+      "mode_value": 1,
+      "fan_value": 5,
+      "value": "0xb25a74"
+    },
+    "dry_23c_fan_auto": {
+      "label_vi": "Hút ẩm 23°C Gió Tự động",
+      "mode": "dry",
+      "temp": 23,
+      "fan": "auto",
+      "mode_value": 1,
+      "fan_value": 5,
+      "value": "0xb25a34"
+    },
+    "dry_24c_fan_auto": {
+      "label_vi": "Hút ẩm 24°C Gió Tự động",
+      "mode": "dry",
+      "temp": 24,
+      "fan": "auto",
+      "mode_value": 1,
+      "fan_value": 5,
+      "value": "0xb25a14"
+    },
+    "dry_25c_fan_auto": {
+      "label_vi": "Hút ẩm 25°C Gió Tự động",
+      "mode": "dry",
+      "temp": 25,
+      "fan": "auto",
+      "mode_value": 1,
+      "fan_value": 5,
+      "value": "0xb27814"
+    },
+    "dry_26c_fan_auto": {
+      "label_vi": "Hút ẩm 26°C Gió Tự động",
+      "mode": "dry",
+      "temp": 26,
+      "fan": "auto",
+      "mode_value": 1,
+      "fan_value": 5,
+      "value": "0xb27834"
+    },
+    "dry_27c_fan_auto": {
+      "label_vi": "Hút ẩm 27°C Gió Tự động",
+      "mode": "dry",
+      "temp": 27,
+      "fan": "auto",
+      "mode_value": 1,
+      "fan_value": 5,
+      "value": "0xb26934"
+    },
+    "dry_28c_fan_auto": {
+      "label_vi": "Hút ẩm 28°C Gió Tự động",
+      "mode": "dry",
+      "temp": 28,
+      "fan": "auto",
+      "mode_value": 1,
+      "fan_value": 5,
+      "value": "0xb26914"
+    },
+    "dry_29c_fan_auto": {
+      "label_vi": "Hút ẩm 29°C Gió Tự động",
+      "mode": "dry",
+      "temp": 29,
+      "fan": "auto",
+      "mode_value": 1,
+      "fan_value": 5,
+      "value": "0xb26954"
+    },
+    "dry_30c_fan_auto": {
+      "label_vi": "Hút ẩm 30°C Gió Tự động",
+      "mode": "dry",
+      "temp": 30,
+      "fan": "auto",
+      "mode_value": 1,
+      "fan_value": 5,
+      "value": "0xb26974"
+    },
+    "auto_17c_fan_auto": {
+      "label_vi": "Tự động 17°C Gió Tự động",
+      "mode": "auto",
+      "temp": 17,
+      "fan": "auto",
+      "mode_value": 2,
+      "fan_value": 5,
+      "value": "0xb28714"
+    },
+    "auto_18c_fan_auto": {
+      "label_vi": "Tự động 18°C Gió Tự động",
+      "mode": "auto",
+      "temp": 18,
+      "fan": "auto",
+      "mode_value": 2,
+      "fan_value": 5,
+      "value": "0xb28734"
+    },
+    "auto_19c_fan_auto": {
+      "label_vi": "Tự động 19°C Gió Tự động",
+      "mode": "auto",
+      "temp": 19,
+      "fan": "auto",
+      "mode_value": 2,
+      "fan_value": 5,
+      "value": "0xb28774"
+    },
+    "auto_20c_fan_auto": {
+      "label_vi": "Tự động 20°C Gió Tự động",
+      "mode": "auto",
+      "temp": 20,
+      "fan": "auto",
+      "mode_value": 2,
+      "fan_value": 5,
+      "value": "0xb28754"
+    },
+    "auto_21c_fan_auto": {
+      "label_vi": "Tự động 21°C Gió Tự động",
+      "mode": "auto",
+      "temp": 21,
+      "fan": "auto",
+      "mode_value": 2,
+      "fan_value": 5,
+      "value": "0xb29654"
+    },
+    "auto_22c_fan_auto": {
+      "label_vi": "Tự động 22°C Gió Tự động",
+      "mode": "auto",
+      "temp": 22,
+      "fan": "auto",
+      "mode_value": 2,
+      "fan_value": 5,
+      "value": "0xb29674"
+    },
+    "auto_23c_fan_auto": {
+      "label_vi": "Tự động 23°C Gió Tự động",
+      "mode": "auto",
+      "temp": 23,
+      "fan": "auto",
+      "mode_value": 2,
+      "fan_value": 5,
+      "value": "0xb29634"
+    },
+    "auto_24c_fan_auto": {
+      "label_vi": "Tự động 24°C Gió Tự động",
+      "mode": "auto",
+      "temp": 24,
+      "fan": "auto",
+      "mode_value": 2,
+      "fan_value": 5,
+      "value": "0xb29614"
+    },
+    "auto_25c_fan_auto": {
+      "label_vi": "Tự động 25°C Gió Tự động",
+      "mode": "auto",
+      "temp": 25,
+      "fan": "auto",
+      "mode_value": 2,
+      "fan_value": 5,
+      "value": "0xb2b414"
+    },
+    "auto_26c_fan_auto": {
+      "label_vi": "Tự động 26°C Gió Tự động",
+      "mode": "auto",
+      "temp": 26,
+      "fan": "auto",
+      "mode_value": 2,
+      "fan_value": 5,
+      "value": "0xb2b434"
+    },
+    "auto_27c_fan_auto": {
+      "label_vi": "Tự động 27°C Gió Tự động",
+      "mode": "auto",
+      "temp": 27,
+      "fan": "auto",
+      "mode_value": 2,
+      "fan_value": 5,
+      "value": "0xb2a534"
+    },
+    "auto_28c_fan_auto": {
+      "label_vi": "Tự động 28°C Gió Tự động",
+      "mode": "auto",
+      "temp": 28,
+      "fan": "auto",
+      "mode_value": 2,
+      "fan_value": 5,
+      "value": "0xb2a514"
+    },
+    "auto_29c_fan_auto": {
+      "label_vi": "Tự động 29°C Gió Tự động",
+      "mode": "auto",
+      "temp": 29,
+      "fan": "auto",
+      "mode_value": 2,
+      "fan_value": 5,
+      "value": "0xb2a554"
+    },
+    "auto_30c_fan_auto": {
+      "label_vi": "Tự động 30°C Gió Tự động",
+      "mode": "auto",
+      "temp": 30,
+      "fan": "auto",
+      "mode_value": 2,
+      "fan_value": 5,
+      "value": "0xb2a574"
+    },
+    "heat_17c_fan_auto": {
+      "label_vi": "Sưởi ấm 17°C Gió Tự động",
+      "mode": "heat",
+      "temp": 17,
+      "fan": "auto",
+      "mode_value": 3,
+      "fan_value": 5,
+      "value": "0xb2c314"
+    },
+    "heat_17c_fan_auto0": {
+      "label_vi": "Sưởi ấm 17°C Gió Tự động",
+      "mode": "heat",
+      "temp": 17,
+      "fan": "auto0",
+      "mode_value": 3,
+      "fan_value": 0,
+      "value": "0xb2c300"
+    },
+    "heat_17c_fan_max": {
+      "label_vi": "Sưởi ấm 17°C Gió Mạnh nhất",
+      "mode": "heat",
+      "temp": 17,
+      "fan": "max",
+      "mode_value": 3,
+      "fan_value": 1,
+      "value": "0xb2c304"
+    },
+    "heat_17c_fan_med": {
+      "label_vi": "Sưởi ấm 17°C Gió Vừa",
+      "mode": "heat",
+      "temp": 17,
+      "fan": "med",
+      "mode_value": 3,
+      "fan_value": 2,
+      "value": "0xb2c308"
+    },
+    "heat_17c_fan_min": {
+      "label_vi": "Sưởi ấm 17°C Gió Nhẹ nhất",
+      "mode": "heat",
+      "temp": 17,
+      "fan": "min",
+      "mode_value": 3,
+      "fan_value": 4,
+      "value": "0xb2c310"
+    },
+    "heat_18c_fan_auto": {
+      "label_vi": "Sưởi ấm 18°C Gió Tự động",
+      "mode": "heat",
+      "temp": 18,
+      "fan": "auto",
+      "mode_value": 3,
+      "fan_value": 5,
+      "value": "0xb2c334"
+    },
+    "heat_18c_fan_auto0": {
+      "label_vi": "Sưởi ấm 18°C Gió Tự động",
+      "mode": "heat",
+      "temp": 18,
+      "fan": "auto0",
+      "mode_value": 3,
+      "fan_value": 0,
+      "value": "0xb2c320"
+    },
+    "heat_18c_fan_max": {
+      "label_vi": "Sưởi ấm 18°C Gió Mạnh nhất",
+      "mode": "heat",
+      "temp": 18,
+      "fan": "max",
+      "mode_value": 3,
+      "fan_value": 1,
+      "value": "0xb2c324"
+    },
+    "heat_18c_fan_med": {
+      "label_vi": "Sưởi ấm 18°C Gió Vừa",
+      "mode": "heat",
+      "temp": 18,
+      "fan": "med",
+      "mode_value": 3,
+      "fan_value": 2,
+      "value": "0xb2c328"
+    },
+    "heat_18c_fan_min": {
+      "label_vi": "Sưởi ấm 18°C Gió Nhẹ nhất",
+      "mode": "heat",
+      "temp": 18,
+      "fan": "min",
+      "mode_value": 3,
+      "fan_value": 4,
+      "value": "0xb2c330"
+    },
+    "heat_19c_fan_auto": {
+      "label_vi": "Sưởi ấm 19°C Gió Tự động",
+      "mode": "heat",
+      "temp": 19,
+      "fan": "auto",
+      "mode_value": 3,
+      "fan_value": 5,
+      "value": "0xb2c374"
+    },
+    "heat_19c_fan_auto0": {
+      "label_vi": "Sưởi ấm 19°C Gió Tự động",
+      "mode": "heat",
+      "temp": 19,
+      "fan": "auto0",
+      "mode_value": 3,
+      "fan_value": 0,
+      "value": "0xb2c360"
+    },
+    "heat_19c_fan_max": {
+      "label_vi": "Sưởi ấm 19°C Gió Mạnh nhất",
+      "mode": "heat",
+      "temp": 19,
+      "fan": "max",
+      "mode_value": 3,
+      "fan_value": 1,
+      "value": "0xb2c364"
+    },
+    "heat_19c_fan_med": {
+      "label_vi": "Sưởi ấm 19°C Gió Vừa",
+      "mode": "heat",
+      "temp": 19,
+      "fan": "med",
+      "mode_value": 3,
+      "fan_value": 2,
+      "value": "0xb2c368"
+    },
+    "heat_19c_fan_min": {
+      "label_vi": "Sưởi ấm 19°C Gió Nhẹ nhất",
+      "mode": "heat",
+      "temp": 19,
+      "fan": "min",
+      "mode_value": 3,
+      "fan_value": 4,
+      "value": "0xb2c370"
+    },
+    "heat_20c_fan_auto": {
+      "label_vi": "Sưởi ấm 20°C Gió Tự động",
+      "mode": "heat",
+      "temp": 20,
+      "fan": "auto",
+      "mode_value": 3,
+      "fan_value": 5,
+      "value": "0xb2c354"
+    },
+    "heat_20c_fan_auto0": {
+      "label_vi": "Sưởi ấm 20°C Gió Tự động",
+      "mode": "heat",
+      "temp": 20,
+      "fan": "auto0",
+      "mode_value": 3,
+      "fan_value": 0,
+      "value": "0xb2c340"
+    },
+    "heat_20c_fan_max": {
+      "label_vi": "Sưởi ấm 20°C Gió Mạnh nhất",
+      "mode": "heat",
+      "temp": 20,
+      "fan": "max",
+      "mode_value": 3,
+      "fan_value": 1,
+      "value": "0xb2c344"
+    },
+    "heat_20c_fan_med": {
+      "label_vi": "Sưởi ấm 20°C Gió Vừa",
+      "mode": "heat",
+      "temp": 20,
+      "fan": "med",
+      "mode_value": 3,
+      "fan_value": 2,
+      "value": "0xb2c348"
+    },
+    "heat_20c_fan_min": {
+      "label_vi": "Sưởi ấm 20°C Gió Nhẹ nhất",
+      "mode": "heat",
+      "temp": 20,
+      "fan": "min",
+      "mode_value": 3,
+      "fan_value": 4,
+      "value": "0xb2c350"
+    },
+    "heat_21c_fan_auto": {
+      "label_vi": "Sưởi ấm 21°C Gió Tự động",
+      "mode": "heat",
+      "temp": 21,
+      "fan": "auto",
+      "mode_value": 3,
+      "fan_value": 5,
+      "value": "0xb2d254"
+    },
+    "heat_21c_fan_auto0": {
+      "label_vi": "Sưởi ấm 21°C Gió Tự động",
+      "mode": "heat",
+      "temp": 21,
+      "fan": "auto0",
+      "mode_value": 3,
+      "fan_value": 0,
+      "value": "0xb2d240"
+    },
+    "heat_21c_fan_max": {
+      "label_vi": "Sưởi ấm 21°C Gió Mạnh nhất",
+      "mode": "heat",
+      "temp": 21,
+      "fan": "max",
+      "mode_value": 3,
+      "fan_value": 1,
+      "value": "0xb2d244"
+    },
+    "heat_21c_fan_med": {
+      "label_vi": "Sưởi ấm 21°C Gió Vừa",
+      "mode": "heat",
+      "temp": 21,
+      "fan": "med",
+      "mode_value": 3,
+      "fan_value": 2,
+      "value": "0xb2d248"
+    },
+    "heat_21c_fan_min": {
+      "label_vi": "Sưởi ấm 21°C Gió Nhẹ nhất",
+      "mode": "heat",
+      "temp": 21,
+      "fan": "min",
+      "mode_value": 3,
+      "fan_value": 4,
+      "value": "0xb2d250"
+    },
+    "heat_22c_fan_auto": {
+      "label_vi": "Sưởi ấm 22°C Gió Tự động",
+      "mode": "heat",
+      "temp": 22,
+      "fan": "auto",
+      "mode_value": 3,
+      "fan_value": 5,
+      "value": "0xb2d274"
+    },
+    "heat_22c_fan_auto0": {
+      "label_vi": "Sưởi ấm 22°C Gió Tự động",
+      "mode": "heat",
+      "temp": 22,
+      "fan": "auto0",
+      "mode_value": 3,
+      "fan_value": 0,
+      "value": "0xb2d260"
+    },
+    "heat_22c_fan_max": {
+      "label_vi": "Sưởi ấm 22°C Gió Mạnh nhất",
+      "mode": "heat",
+      "temp": 22,
+      "fan": "max",
+      "mode_value": 3,
+      "fan_value": 1,
+      "value": "0xb2d264"
+    },
+    "heat_22c_fan_med": {
+      "label_vi": "Sưởi ấm 22°C Gió Vừa",
+      "mode": "heat",
+      "temp": 22,
+      "fan": "med",
+      "mode_value": 3,
+      "fan_value": 2,
+      "value": "0xb2d268"
+    },
+    "heat_22c_fan_min": {
+      "label_vi": "Sưởi ấm 22°C Gió Nhẹ nhất",
+      "mode": "heat",
+      "temp": 22,
+      "fan": "min",
+      "mode_value": 3,
+      "fan_value": 4,
+      "value": "0xb2d270"
+    },
+    "heat_23c_fan_auto": {
+      "label_vi": "Sưởi ấm 23°C Gió Tự động",
+      "mode": "heat",
+      "temp": 23,
+      "fan": "auto",
+      "mode_value": 3,
+      "fan_value": 5,
+      "value": "0xb2d234"
+    },
+    "heat_23c_fan_auto0": {
+      "label_vi": "Sưởi ấm 23°C Gió Tự động",
+      "mode": "heat",
+      "temp": 23,
+      "fan": "auto0",
+      "mode_value": 3,
+      "fan_value": 0,
+      "value": "0xb2d220"
+    },
+    "heat_23c_fan_max": {
+      "label_vi": "Sưởi ấm 23°C Gió Mạnh nhất",
+      "mode": "heat",
+      "temp": 23,
+      "fan": "max",
+      "mode_value": 3,
+      "fan_value": 1,
+      "value": "0xb2d224"
+    },
+    "heat_23c_fan_med": {
+      "label_vi": "Sưởi ấm 23°C Gió Vừa",
+      "mode": "heat",
+      "temp": 23,
+      "fan": "med",
+      "mode_value": 3,
+      "fan_value": 2,
+      "value": "0xb2d228"
+    },
+    "heat_23c_fan_min": {
+      "label_vi": "Sưởi ấm 23°C Gió Nhẹ nhất",
+      "mode": "heat",
+      "temp": 23,
+      "fan": "min",
+      "mode_value": 3,
+      "fan_value": 4,
+      "value": "0xb2d230"
+    },
+    "heat_24c_fan_auto": {
+      "label_vi": "Sưởi ấm 24°C Gió Tự động",
+      "mode": "heat",
+      "temp": 24,
+      "fan": "auto",
+      "mode_value": 3,
+      "fan_value": 5,
+      "value": "0xb2d214"
+    },
+    "heat_24c_fan_auto0": {
+      "label_vi": "Sưởi ấm 24°C Gió Tự động",
+      "mode": "heat",
+      "temp": 24,
+      "fan": "auto0",
+      "mode_value": 3,
+      "fan_value": 0,
+      "value": "0xb2d200"
+    },
+    "heat_24c_fan_max": {
+      "label_vi": "Sưởi ấm 24°C Gió Mạnh nhất",
+      "mode": "heat",
+      "temp": 24,
+      "fan": "max",
+      "mode_value": 3,
+      "fan_value": 1,
+      "value": "0xb2d204"
+    },
+    "heat_24c_fan_med": {
+      "label_vi": "Sưởi ấm 24°C Gió Vừa",
+      "mode": "heat",
+      "temp": 24,
+      "fan": "med",
+      "mode_value": 3,
+      "fan_value": 2,
+      "value": "0xb2d208"
+    },
+    "heat_24c_fan_min": {
+      "label_vi": "Sưởi ấm 24°C Gió Nhẹ nhất",
+      "mode": "heat",
+      "temp": 24,
+      "fan": "min",
+      "mode_value": 3,
+      "fan_value": 4,
+      "value": "0xb2d210"
+    },
+    "heat_25c_fan_auto": {
+      "label_vi": "Sưởi ấm 25°C Gió Tự động",
+      "mode": "heat",
+      "temp": 25,
+      "fan": "auto",
+      "mode_value": 3,
+      "fan_value": 5,
+      "value": "0xb2f014"
+    },
+    "heat_25c_fan_auto0": {
+      "label_vi": "Sưởi ấm 25°C Gió Tự động",
+      "mode": "heat",
+      "temp": 25,
+      "fan": "auto0",
+      "mode_value": 3,
+      "fan_value": 0,
+      "value": "0xb2f000"
+    },
+    "heat_25c_fan_max": {
+      "label_vi": "Sưởi ấm 25°C Gió Mạnh nhất",
+      "mode": "heat",
+      "temp": 25,
+      "fan": "max",
+      "mode_value": 3,
+      "fan_value": 1,
+      "value": "0xb2f004"
+    },
+    "heat_25c_fan_med": {
+      "label_vi": "Sưởi ấm 25°C Gió Vừa",
+      "mode": "heat",
+      "temp": 25,
+      "fan": "med",
+      "mode_value": 3,
+      "fan_value": 2,
+      "value": "0xb2f008"
+    },
+    "heat_25c_fan_min": {
+      "label_vi": "Sưởi ấm 25°C Gió Nhẹ nhất",
+      "mode": "heat",
+      "temp": 25,
+      "fan": "min",
+      "mode_value": 3,
+      "fan_value": 4,
+      "value": "0xb2f010"
+    },
+    "heat_26c_fan_auto": {
+      "label_vi": "Sưởi ấm 26°C Gió Tự động",
+      "mode": "heat",
+      "temp": 26,
+      "fan": "auto",
+      "mode_value": 3,
+      "fan_value": 5,
+      "value": "0xb2f034"
+    },
+    "heat_26c_fan_auto0": {
+      "label_vi": "Sưởi ấm 26°C Gió Tự động",
+      "mode": "heat",
+      "temp": 26,
+      "fan": "auto0",
+      "mode_value": 3,
+      "fan_value": 0,
+      "value": "0xb2f020"
+    },
+    "heat_26c_fan_max": {
+      "label_vi": "Sưởi ấm 26°C Gió Mạnh nhất",
+      "mode": "heat",
+      "temp": 26,
+      "fan": "max",
+      "mode_value": 3,
+      "fan_value": 1,
+      "value": "0xb2f024"
+    },
+    "heat_26c_fan_med": {
+      "label_vi": "Sưởi ấm 26°C Gió Vừa",
+      "mode": "heat",
+      "temp": 26,
+      "fan": "med",
+      "mode_value": 3,
+      "fan_value": 2,
+      "value": "0xb2f028"
+    },
+    "heat_26c_fan_min": {
+      "label_vi": "Sưởi ấm 26°C Gió Nhẹ nhất",
+      "mode": "heat",
+      "temp": 26,
+      "fan": "min",
+      "mode_value": 3,
+      "fan_value": 4,
+      "value": "0xb2f030"
+    },
+    "heat_27c_fan_auto": {
+      "label_vi": "Sưởi ấm 27°C Gió Tự động",
+      "mode": "heat",
+      "temp": 27,
+      "fan": "auto",
+      "mode_value": 3,
+      "fan_value": 5,
+      "value": "0xb2e134"
+    },
+    "heat_27c_fan_auto0": {
+      "label_vi": "Sưởi ấm 27°C Gió Tự động",
+      "mode": "heat",
+      "temp": 27,
+      "fan": "auto0",
+      "mode_value": 3,
+      "fan_value": 0,
+      "value": "0xb2e120"
+    },
+    "heat_27c_fan_max": {
+      "label_vi": "Sưởi ấm 27°C Gió Mạnh nhất",
+      "mode": "heat",
+      "temp": 27,
+      "fan": "max",
+      "mode_value": 3,
+      "fan_value": 1,
+      "value": "0xb2e124"
+    },
+    "heat_27c_fan_med": {
+      "label_vi": "Sưởi ấm 27°C Gió Vừa",
+      "mode": "heat",
+      "temp": 27,
+      "fan": "med",
+      "mode_value": 3,
+      "fan_value": 2,
+      "value": "0xb2e128"
+    },
+    "heat_27c_fan_min": {
+      "label_vi": "Sưởi ấm 27°C Gió Nhẹ nhất",
+      "mode": "heat",
+      "temp": 27,
+      "fan": "min",
+      "mode_value": 3,
+      "fan_value": 4,
+      "value": "0xb2e130"
+    },
+    "heat_28c_fan_auto": {
+      "label_vi": "Sưởi ấm 28°C Gió Tự động",
+      "mode": "heat",
+      "temp": 28,
+      "fan": "auto",
+      "mode_value": 3,
+      "fan_value": 5,
+      "value": "0xb2e114"
+    },
+    "heat_28c_fan_auto0": {
+      "label_vi": "Sưởi ấm 28°C Gió Tự động",
+      "mode": "heat",
+      "temp": 28,
+      "fan": "auto0",
+      "mode_value": 3,
+      "fan_value": 0,
+      "value": "0xb2e100"
+    },
+    "heat_28c_fan_max": {
+      "label_vi": "Sưởi ấm 28°C Gió Mạnh nhất",
+      "mode": "heat",
+      "temp": 28,
+      "fan": "max",
+      "mode_value": 3,
+      "fan_value": 1,
+      "value": "0xb2e104"
+    },
+    "heat_28c_fan_med": {
+      "label_vi": "Sưởi ấm 28°C Gió Vừa",
+      "mode": "heat",
+      "temp": 28,
+      "fan": "med",
+      "mode_value": 3,
+      "fan_value": 2,
+      "value": "0xb2e108"
+    },
+    "heat_28c_fan_min": {
+      "label_vi": "Sưởi ấm 28°C Gió Nhẹ nhất",
+      "mode": "heat",
+      "temp": 28,
+      "fan": "min",
+      "mode_value": 3,
+      "fan_value": 4,
+      "value": "0xb2e110"
+    },
+    "heat_29c_fan_auto": {
+      "label_vi": "Sưởi ấm 29°C Gió Tự động",
+      "mode": "heat",
+      "temp": 29,
+      "fan": "auto",
+      "mode_value": 3,
+      "fan_value": 5,
+      "value": "0xb2e154"
+    },
+    "heat_29c_fan_auto0": {
+      "label_vi": "Sưởi ấm 29°C Gió Tự động",
+      "mode": "heat",
+      "temp": 29,
+      "fan": "auto0",
+      "mode_value": 3,
+      "fan_value": 0,
+      "value": "0xb2e140"
+    },
+    "heat_29c_fan_max": {
+      "label_vi": "Sưởi ấm 29°C Gió Mạnh nhất",
+      "mode": "heat",
+      "temp": 29,
+      "fan": "max",
+      "mode_value": 3,
+      "fan_value": 1,
+      "value": "0xb2e144"
+    },
+    "heat_29c_fan_med": {
+      "label_vi": "Sưởi ấm 29°C Gió Vừa",
+      "mode": "heat",
+      "temp": 29,
+      "fan": "med",
+      "mode_value": 3,
+      "fan_value": 2,
+      "value": "0xb2e148"
+    },
+    "heat_29c_fan_min": {
+      "label_vi": "Sưởi ấm 29°C Gió Nhẹ nhất",
+      "mode": "heat",
+      "temp": 29,
+      "fan": "min",
+      "mode_value": 3,
+      "fan_value": 4,
+      "value": "0xb2e150"
+    },
+    "heat_30c_fan_auto": {
+      "label_vi": "Sưởi ấm 30°C Gió Tự động",
+      "mode": "heat",
+      "temp": 30,
+      "fan": "auto",
+      "mode_value": 3,
+      "fan_value": 5,
+      "value": "0xb2e174"
+    },
+    "heat_30c_fan_auto0": {
+      "label_vi": "Sưởi ấm 30°C Gió Tự động",
+      "mode": "heat",
+      "temp": 30,
+      "fan": "auto0",
+      "mode_value": 3,
+      "fan_value": 0,
+      "value": "0xb2e160"
+    },
+    "heat_30c_fan_max": {
+      "label_vi": "Sưởi ấm 30°C Gió Mạnh nhất",
+      "mode": "heat",
+      "temp": 30,
+      "fan": "max",
+      "mode_value": 3,
+      "fan_value": 1,
+      "value": "0xb2e164"
+    },
+    "heat_30c_fan_med": {
+      "label_vi": "Sưởi ấm 30°C Gió Vừa",
+      "mode": "heat",
+      "temp": 30,
+      "fan": "med",
+      "mode_value": 3,
+      "fan_value": 2,
+      "value": "0xb2e168"
+    },
+    "heat_30c_fan_min": {
+      "label_vi": "Sưởi ấm 30°C Gió Nhẹ nhất",
+      "mode": "heat",
+      "temp": 30,
+      "fan": "min",
+      "mode_value": 3,
+      "fan_value": 4,
+      "value": "0xb2e170"
+    },
+    "fan_fan_auto": {
+      "label_vi": "Quạt Gió Tự động",
+      "mode": "fan",
+      "temp": null,
+      "fan": "auto",
+      "mode_value": 4,
+      "fan_value": 5,
+      "value": "0xb2b454"
+    },
+    "fan_fan_auto0": {
+      "label_vi": "Quạt Gió Tự động",
+      "mode": "fan",
+      "temp": null,
+      "fan": "auto0",
+      "mode_value": 4,
+      "fan_value": 0,
+      "value": "0xb2b440"
+    },
+    "fan_fan_max": {
+      "label_vi": "Quạt Gió Mạnh nhất",
+      "mode": "fan",
+      "temp": null,
+      "fan": "max",
+      "mode_value": 4,
+      "fan_value": 1,
+      "value": "0xb2b444"
+    },
+    "fan_fan_med": {
+      "label_vi": "Quạt Gió Vừa",
+      "mode": "fan",
+      "temp": null,
+      "fan": "med",
+      "mode_value": 4,
+      "fan_value": 2,
+      "value": "0xb2b448"
+    },
+    "fan_fan_min": {
+      "label_vi": "Quạt Gió Nhẹ nhất",
+      "mode": "fan",
+      "temp": null,
+      "fan": "min",
+      "mode_value": 4,
+      "fan_value": 4,
+      "value": "0xb2b450"
+    }
+  }
+}

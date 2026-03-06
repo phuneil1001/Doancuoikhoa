@@ -1,0 +1,137 @@
+@startuml Smart IR System Architecture
+'===============================================================
+' SMART IR SYSTEM - SOFTWARE ARCHITECTURE
+' Ultra Compact Layout
+'===============================================================
+
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam roundCorner 5
+skinparam shadowing false
+skinparam padding 1
+skinparam ranksep 5
+skinparam nodesep 5
+skinparam minClassWidth 50
+skinparam wrapWidth 200
+skinparam rectangle {
+    BorderThickness 1
+    Padding 3
+    Margin 1
+    FontSize 12
+}
+skinparam rectangle<<spacer>> {
+    BorderColor transparent
+    BackgroundColor transparent
+    FontColor transparent
+}
+
+' ==================== MOBILE APP (Flutter) ====================
+rectangle "**📱 Mobile App (Flutter)**" as APP #E3F2FD {
+    rectangle "HomeScreen | DeviceControl | IRLearning | OTA | Settings" as Screens #90CAF9
+    rectangle "**State (Provider):** Hubs | Devices | Presets | Log" as States #64B5F6
+    rectangle "**API Client (HTTP)**" as APIClient #42A5F5
+}
+
+' ==================== BACKEND SERVER (Flask) ====================
+rectangle "**🖥️ Backend Server (Flask)**" as SERVER #E8F5E9 {
+    together {
+        rectangle "REST API" as RESTAPI #81C784
+        rectangle "MQTT Bridge" as MQTTBridge #81C784
+        rectangle "OTA Server" as OTAServer #81C784
+    }
+    rectangle "**SQLite:** ir_hubs | devices | presets | commands | learn_result" as Database #66BB6A
+}
+
+' ==================== MQTT BROKER ====================
+rectangle "**☁️ MQTT Broker (HiveMQ)**\nTLS:8883" as MQTTTLS #FFB74D
+
+' ==================== FSM ====================
+rectangle "**🔄 FSM**" as FSM #FBE9E7 {
+    rectangle "BOOT → WIFI → MQTT → RUN ⟷ LEARN | OTA" as FSMStates #FFCCBC
+}
+
+' ==================== SMART IR HUB (ESP32-S3) ====================
+rectangle "**🔌 Smart IR Hub (ESP32-S3)**" as HUB #FFFDE7 {
+    rectangle "**Ứng dụng người dùng**" as AppServices #FFF59D {
+        together {
+            rectangle "MqttService" as MqttService #FFF176
+            rectangle "IrService" as IrService #FFF176
+            rectangle "NetworkService" as NetworkService #FFF176
+            rectangle "OtaService" as OtaService #FFF176
+            rectangle "ConfigManager" as ConfigManager #FFF176
+        }
+    }
+    
+    rectangle "**FreeRTOS**" as FREERTOS #4CAF50 {
+        together {
+            rectangle "Scheduler" as Scheduler #81C784
+            rectangle "NetTask" as NetTask #81C784
+            rectangle "IrTxTask" as IrTxTask #81C784
+            rectangle "IrLearnTask" as IrLearnTask #81C784
+            rectangle "OtaTask" as OtaTask #81C784
+            rectangle "SystemTask" as SystemTask #81C784
+        }
+        together {
+            rectangle "Queue" as Queue #81C784
+            rectangle "Semaphore" as Semaphore #81C784
+        }
+    }
+    
+    rectangle "**Arduino Framework**" as ARDUINO #EC407A
+    
+    rectangle "**Ngoại vi:** IR_TX(12) | IR_RX(14) | WiFi | NVS | LED(4)" as PERIPHERALS #757575
+    
+    rectangle "**Hardware:** ESP32-S3 240MHz | Flash 16MB | PSRAM 8MB" as HARDWARE #B0BEC5
+}
+
+' ==================== CONNECTIONS ====================
+' Main data flow
+APIClient -[#1976D2,thickness=2]down-> RESTAPI : HTTP
+MQTTBridge <-[#FF9800,thickness=2]down-> MQTTTLS : MQTT/TLS
+MQTTTLS <-[#FF9800,thickness=2]down-> MqttService : MQTT/TLS
+OTAServer -[#9C27B0,thickness=2]down-> OtaService : HTTP OTA
+
+' FSM control
+FSM -[#E64A19]down-> AppServices
+
+' Internal Hub connections
+MqttService -[#388E3C]-> NetTask
+IrService -[#388E3C]-> IrTxTask
+IrService -[#388E3C]-> IrLearnTask
+OtaService -[#388E3C]-> OtaTask
+NetTask -[#388E3C]-> Queue
+IrLearnTask -[#388E3C]-> Semaphore
+
+' Layer connections
+FREERTOS -[#E91E63]-> ARDUINO
+ARDUINO -[#546E7A]-> PERIPHERALS
+PERIPHERALS -[#78909C]-> HARDWARE
+
+' DB connections
+RESTAPI --> Database
+MQTTBridge --> Database
+
+' ==================== NOTE ====================
+note right of MQTTTLS
+  **Topics:**
+  cmd/send, cmd/send_raw
+  cmd/learn_start, cmd/learn_stop
+  cmd/ota
+  tele/ack, tele/learn_result
+  tele/status, tele/ota_ack
+end note
+
+' ==================== LEGEND ====================
+note as Legend
+    |= Color |= Component |
+    | <#E3F2FD> | Mobile App |
+    | <#E8F5E9> | Backend |
+    | <#FFB74D> | MQTT |
+    | <#FBE9E7> | FSM |
+    | <#FFFDE7> | ESP32 Hub |
+    | <#4CAF50> | FreeRTOS |
+    | <#EC407A> | Arduino |
+end note
+
+@enduml
