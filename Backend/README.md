@@ -17,8 +17,9 @@ pip install -r requirements.txt
 - `AUTO_START_MQTT` (mac dinh: `1`)
 - `AUTO_BOOTSTRAP` (mac dinh: `1`)
 - `HOST` (mac dinh: `0.0.0.0`), `PORT` (mac dinh: `5000`), `FLASK_DEBUG` (mac dinh: `0`)
+- `MQTT_HOST`, `MQTT_PORT`, `MQTT_USER`, `MQTT_PASS`, `MQTT_TLS_INSECURE`
 
-MQTT hien duoc set truc tiep trong code: sua `app.py` (bien `MQTT_HOST/MQTT_PORT/MQTT_USER/MQTT_PASS/...`).
+Copy `Backend/.env.example` thanh `.env` (hoac set env truc tiep) roi dien MQTT credentials that.
 
 ## 3) Chay local
 

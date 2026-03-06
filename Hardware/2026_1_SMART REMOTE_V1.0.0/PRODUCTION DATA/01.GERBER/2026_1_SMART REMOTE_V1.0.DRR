@@ -1,0 +1,21 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: 2026_1_SMART REMOTE_V1.0.PcbDoc   1/25/2026  12:02:03 PM
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII RoundHoles File : 2026_1_SMART REMOTE_V1.0-RoundHoles.TXT
+ASCII SlotHoles File : 2026_1_SMART REMOTE_V1.0-SlotHoles.TXT
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      8mil (0.201mm)                                            Round             12        PTH        0.49inch (12.53mm)
+T2      12mil (0.3mm)                                             Round             122       PTH        16.00inch (406.34mm)
+T3      16mil (0.399mm)                                           Round             8         PTH        1.63inch (41.35mm)
+T4      24mil (0.599mm)                                           Slot              4         PTH        1.81inch (46.05mm)
+T5      32mil (0.8mm)                                             Round             11        PTH        5.76inch (146.24mm)
+T6      42mil (1.067mm)                                           Round             5         PTH        0.40inch (10.16mm)
+T7      24mil (0.599mm)                                           Round             2         NPTH       0.23inch (5.78mm)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              164
+
+Total Processing Time (hh:mm:ss) : 00:00:00

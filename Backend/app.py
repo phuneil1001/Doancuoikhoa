@@ -18,12 +18,12 @@ except Exception:
 
 DB_PATH = os.getenv("DB_PATH", "smartir.db")
 OFFLINE_SECS = int(os.getenv("OFFLINE_SECS", "30"))
-# MQTT config fixed in source (khong can set env khi chay).
-MQTT_HOST = "9f1b59d544494eba971105c4dc4a176b.s1.eu.hivemq.cloud"
-MQTT_PORT = 8883
-MQTT_USER = "esp32_01"
-MQTT_PASS = "Phuneil001"
-MQTT_TLS_INSECURE = True
+# MQTT config should come from environment variables.
+MQTT_HOST = os.getenv("MQTT_HOST", "")
+MQTT_PORT = int(os.getenv("MQTT_PORT", "8883"))
+MQTT_USER = os.getenv("MQTT_USER", "")
+MQTT_PASS = os.getenv("MQTT_PASS", "")
+MQTT_TLS_INSECURE = os.getenv("MQTT_TLS_INSECURE", "1") == "1"
 AUTO_INIT_DB = os.getenv("AUTO_INIT_DB", "1") == "1"
 AUTO_START_MQTT = os.getenv("AUTO_START_MQTT", "1") == "1"
 AUTO_BOOTSTRAP = os.getenv("AUTO_BOOTSTRAP", "1") == "1" 

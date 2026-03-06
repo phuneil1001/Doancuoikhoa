@@ -1,0 +1,6 @@
+Removed Pin From Net: NetName=D+ Pin=J1-B6
+Remove Pin from Net: Failed to remove Pin
+Removed Pin From Net: NetName=SW1 Pin=U2-8
+Added Pin To Net: NetName=SW1 Pin=U2-9
+Add Pin To Net: Unknown Pin: Pin U2-GND
+Added Room: Name=2026_1_SMART REMOTE_V1.0

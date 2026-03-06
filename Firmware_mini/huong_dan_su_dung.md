@@ -1,72 +1,72 @@
-# HƯỚNG DẪN SỬ DỤNG HỆ THỐNG ĐIỀU KHIỂN HỒNG NGOẠI THÔNG MINH
+﻿# HÆ¯á»šNG DáºªN Sá»¬ Dá»¤NG Há»† THá»NG ÄIá»€U KHIá»‚N Há»’NG NGOáº I THÃ”NG MINH
 
-## MỤC LỤC
+## Má»¤C Lá»¤C
 
-1. [Giới thiệu hệ thống](#1-giới-thiệu-hệ-thống)
-2. [Yêu cầu hệ thống](#2-yêu-cầu-hệ-thống)
-3. [Hướng dẫn cài đặt](#3-hướng-dẫn-cài-đặt)
-4. [Hướng dẫn sử dụng](#4-hướng-dẫn-sử-dụng)
-5. [Xử lý sự cố](#5-xử-lý-sự-cố)
-6. [Câu hỏi thường gặp](#6-câu-hỏi-thường-gặp)
-
----
-
-## 1. GIỚI THIỆU HỆ THỐNG
-
-### 1.1. Tổng quan
-
-Hệ thống điều khiển hồng ngoại thông minh là giải pháp Smart Home cho phép bạn điều khiển các thiết bị gia dụng (điều hòa, tivi, quạt...) từ xa thông qua smartphone. Hệ thống sử dụng công nghệ truyền thông hồng ngoại (IR) kết hợp với kết nối Internet để mang lại trải nghiệm điều khiển tiện lợi, hiện đại.
-
-### 1.2. Tính năng chính
-
-✅ **Điều khiển từ xa**: Điều khiển thiết bị từ bất kỳ đâu có Internet  
-✅ **Học lệnh thông minh**: Học lệnh từ remote vật lý hiện có  
-✅ **Đa thiết bị**: Một Hub điều khiển nhiều thiết bị  
-✅ **Preset sẵn có**: Hơn 16 hãng phổ biến với 3 loại thiết bị (AC, TV, Fan)  
-✅ **Quản lý theo phòng**: Tổ chức thiết bị theo từng phòng  
-✅ **Cập nhật từ xa**: OTA firmware update không cần can thiệp vật lý  
-✅ **Giao diện thân thiện**: Ứng dụng mobile dễ sử dụng
-
-### 1.3. Thành phần hệ thống
-
-```
-📱 Ứng dụng Mobile (Flutter)
-        ↓ ↑
-🖥️ Backend Server (Flask + SQLite)
-        ↓ ↑
-☁️ MQTT Broker (HiveMQ Cloud)
-        ↓ ↑
-🔌 ESP32 IR Hub (Phần cứng)
-        ↓ ↑
-📺 Thiết bị gia dụng (AC, TV, Fan...)
-```
+1. [Giá»›i thiá»‡u há»‡ thá»‘ng](#1-giá»›i-thiá»‡u-há»‡-thá»‘ng)
+2. [YÃªu cáº§u há»‡ thá»‘ng](#2-yÃªu-cáº§u-há»‡-thá»‘ng)
+3. [HÆ°á»›ng dáº«n cÃ i Ä‘áº·t](#3-hÆ°á»›ng-dáº«n-cÃ i-Ä‘áº·t)
+4. [HÆ°á»›ng dáº«n sá»­ dá»¥ng](#4-hÆ°á»›ng-dáº«n-sá»­-dá»¥ng)
+5. [Xá»­ lÃ½ sá»± cá»‘](#5-xá»­-lÃ½-sá»±-cá»‘)
+6. [CÃ¢u há»i thÆ°á»ng gáº·p](#6-cÃ¢u-há»i-thÆ°á»ng-gáº·p)
 
 ---
 
-## 2. YÊU CẦU HỆ THỐNG
+## 1. GIá»šI THIá»†U Há»† THá»NG
 
-### 2.1. Phần cứng
+### 1.1. Tá»•ng quan
+
+Há»‡ thá»‘ng Ä‘iá»u khiá»ƒn há»“ng ngoáº¡i thÃ´ng minh lÃ  giáº£i phÃ¡p Smart Home cho phÃ©p báº¡n Ä‘iá»u khiá»ƒn cÃ¡c thiáº¿t bá»‹ gia dá»¥ng (Ä‘iá»u hÃ²a, tivi, quáº¡t...) tá»« xa thÃ´ng qua smartphone. Há»‡ thá»‘ng sá»­ dá»¥ng cÃ´ng nghá»‡ truyá»n thÃ´ng há»“ng ngoáº¡i (IR) káº¿t há»£p vá»›i káº¿t ná»‘i Internet Ä‘á»ƒ mang láº¡i tráº£i nghiá»‡m Ä‘iá»u khiá»ƒn tiá»‡n lá»£i, hiá»‡n Ä‘áº¡i.
+
+### 1.2. TÃ­nh nÄƒng chÃ­nh
+
+âœ… **Äiá»u khiá»ƒn tá»« xa**: Äiá»u khiá»ƒn thiáº¿t bá»‹ tá»« báº¥t ká»³ Ä‘Ã¢u cÃ³ Internet  
+âœ… **Há»c lá»‡nh thÃ´ng minh**: Há»c lá»‡nh tá»« remote váº­t lÃ½ hiá»‡n cÃ³  
+âœ… **Äa thiáº¿t bá»‹**: Má»™t Hub Ä‘iá»u khiá»ƒn nhiá»u thiáº¿t bá»‹  
+âœ… **Preset sáºµn cÃ³**: HÆ¡n 16 hÃ£ng phá»• biáº¿n vá»›i 3 loáº¡i thiáº¿t bá»‹ (AC, TV, Fan)  
+âœ… **Quáº£n lÃ½ theo phÃ²ng**: Tá»• chá»©c thiáº¿t bá»‹ theo tá»«ng phÃ²ng  
+âœ… **Cáº­p nháº­t tá»« xa**: OTA firmware update khÃ´ng cáº§n can thiá»‡p váº­t lÃ½  
+âœ… **Giao diá»‡n thÃ¢n thiá»‡n**: á»¨ng dá»¥ng mobile dá»… sá»­ dá»¥ng
+
+### 1.3. ThÃ nh pháº§n há»‡ thá»‘ng
+
+```
+ðŸ“± á»¨ng dá»¥ng Mobile (Flutter)
+        â†“ â†‘
+ðŸ–¥ï¸ Backend Server (Flask + SQLite)
+        â†“ â†‘
+â˜ï¸ MQTT Broker (HiveMQ Cloud)
+        â†“ â†‘
+ðŸ”Œ ESP32 IR Hub (Pháº§n cá»©ng)
+        â†“ â†‘
+ðŸ“º Thiáº¿t bá»‹ gia dá»¥ng (AC, TV, Fan...)
+```
+
+---
+
+## 2. YÃŠU Cáº¦U Há»† THá»NG
+
+### 2.1. Pháº§n cá»©ng
 
 #### ESP32 IR Hub
-- **Vi điều khiển**: ESP32-S3 hoặc ESP32 (dual-core, WiFi)
-- **IR LED**: LED phát hồng ngoại 940nm
-- **IR Receiver**: TSOP4838 hoặc tương đương
-- **Nguồn**: 5V/1A qua USB
-- **LED trạng thái**: LED đơn sắc
-- **Nút Reset**: Nút nhấn
+- **Vi Ä‘iá»u khiá»ƒn**: ESP32-S3 hoáº·c ESP32 (dual-core, WiFi)
+- **IR LED**: LED phÃ¡t há»“ng ngoáº¡i 940nm
+- **IR Receiver**: TSOP4838 hoáº·c tÆ°Æ¡ng Ä‘Æ°Æ¡ng
+- **Nguá»“n**: 5V/1A qua USB
+- **LED tráº¡ng thÃ¡i**: LED Ä‘Æ¡n sáº¯c
+- **NÃºt Reset**: NÃºt nháº¥n
 
 #### Smartphone
-- **iOS**: iPhone 6s trở lên, iOS 12+
-- **Android**: Android 6.0 (API 23) trở lên
-- **RAM**: Tối thiểu 2GB
-- **Dung lượng**: 100MB trống
+- **iOS**: iPhone 6s trá»Ÿ lÃªn, iOS 12+
+- **Android**: Android 6.0 (API 23) trá»Ÿ lÃªn
+- **RAM**: Tá»‘i thiá»ƒu 2GB
+- **Dung lÆ°á»£ng**: 100MB trá»‘ng
 
-### 2.2. Phần mềm
+### 2.2. Pháº§n má»m
 
 - **Server**: 
   - Python 3.8+
   - Flask, Paho-MQTT, SQLite3
-  - 512MB RAM, 5GB ổ cứng
+  - 512MB RAM, 5GB á»• cá»©ng
   - Linux/Windows/macOS
 
 - **Firmware**: 
@@ -74,64 +74,64 @@ Hệ thống điều khiển hồng ngoại thông minh là giải pháp Smart H
   - Arduino Framework
   - ESP32 Board Support
 
-### 2.3. Mạng
+### 2.3. Máº¡ng
 
-- **WiFi**: 2.4GHz 802.11 b/g/n (ESP32 không hỗ trợ 5GHz)
+- **WiFi**: 2.4GHz 802.11 b/g/n (ESP32 khÃ´ng há»— trá»£ 5GHz)
 - **Internet**: 1 Mbps upload/download
-- **Router**: Port forwarding nếu remote access
-- **MQTT Broker**: HiveMQ Cloud hoặc tự host (Mosquitto)
+- **Router**: Port forwarding náº¿u remote access
+- **MQTT Broker**: HiveMQ Cloud hoáº·c tá»± host (Mosquitto)
 
 ---
 
-## 3. HƯỚNG DẪN CÀI ĐẶT
+## 3. HÆ¯á»šNG DáºªN CÃ€I Äáº¶T
 
-### 3.1. Cài đặt ESP32 IR Hub
+### 3.1. CÃ i Ä‘áº·t ESP32 IR Hub
 
-#### Bước 1: Chuẩn bị phần cứng
+#### BÆ°á»›c 1: Chuáº©n bá»‹ pháº§n cá»©ng
 
-**Danh sách linh kiện:**
+**Danh sÃ¡ch linh kiá»‡n:**
 - 1x ESP32-S3 DevKit
 - 1x IR LED 940nm
 - 1x IR Receiver TSOP4838
-- 1x Transistor NPN (2N2222 hoặc BC547)
-- 1x Điện trở 100Ω (cho IR LED)
-- 1x Điện trở 10kΩ (cho transistor)
-- 1x LED (trạng thái)
-- 1x Điện trở 220Ω (cho LED trạng thái)
-- 1x Nút nhấn
-- Dây nối, breadboard hoặc PCB
+- 1x Transistor NPN (2N2222 hoáº·c BC547)
+- 1x Äiá»‡n trá»Ÿ 100Î© (cho IR LED)
+- 1x Äiá»‡n trá»Ÿ 10kÎ© (cho transistor)
+- 1x LED (tráº¡ng thÃ¡i)
+- 1x Äiá»‡n trá»Ÿ 220Î© (cho LED tráº¡ng thÃ¡i)
+- 1x NÃºt nháº¥n
+- DÃ¢y ná»‘i, breadboard hoáº·c PCB
 
-**Sơ đồ kết nối:**
+**SÆ¡ Ä‘á»“ káº¿t ná»‘i:**
 
 ```
-ESP32-S3           Linh kiện
-───────────────────────────────
-GPIO 12  ────────► Transistor Base (qua R 10kΩ)
-                   Transistor Collector ────► IR LED Cathode
-                   IR LED Anode ────► 5V (qua R 100Ω)
-                   Transistor Emitter ────► GND
+ESP32-S3           Linh kiá»‡n
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+GPIO 12  â”€â”€â”€â”€â”€â”€â”€â”€â–º Transistor Base (qua R 10kÎ©)
+                   Transistor Collector â”€â”€â”€â”€â–º IR LED Cathode
+                   IR LED Anode â”€â”€â”€â”€â–º 5V (qua R 100Î©)
+                   Transistor Emitter â”€â”€â”€â”€â–º GND
 
-GPIO 14  ────────► IR Receiver OUT
-                   IR Receiver VCC ────► 3.3V
-                   IR Receiver GND ────► GND
+GPIO 14  â”€â”€â”€â”€â”€â”€â”€â”€â–º IR Receiver OUT
+                   IR Receiver VCC â”€â”€â”€â”€â–º 3.3V
+                   IR Receiver GND â”€â”€â”€â”€â–º GND
 
-GPIO 4   ────────► LED Anode (qua R 220Ω)
-                   LED Cathode ────► GND
+GPIO 4   â”€â”€â”€â”€â”€â”€â”€â”€â–º LED Anode (qua R 220Î©)
+                   LED Cathode â”€â”€â”€â”€â–º GND
 
-GPIO 16  ────────► Button (một đầu)
-                   Button (đầu kia) ────► GND
+GPIO 16  â”€â”€â”€â”€â”€â”€â”€â”€â–º Button (má»™t Ä‘áº§u)
+                   Button (Ä‘áº§u kia) â”€â”€â”€â”€â–º GND
                    GPIO 16 pull-up internal
 
-GND      ────────► Common Ground
-5V       ────────► 5V USB
-3.3V     ────────► 3.3V regulated
+GND      â”€â”€â”€â”€â”€â”€â”€â”€â–º Common Ground
+5V       â”€â”€â”€â”€â”€â”€â”€â”€â–º 5V USB
+3.3V     â”€â”€â”€â”€â”€â”€â”€â”€â–º 3.3V regulated
 ```
 
-#### Bước 2: Cài đặt môi trường phát triển
+#### BÆ°á»›c 2: CÃ i Ä‘áº·t mÃ´i trÆ°á»ng phÃ¡t triá»ƒn
 
-**2.1. Cài đặt PlatformIO**
+**2.1. CÃ i Ä‘áº·t PlatformIO**
 
-- **VS Code**: Cài extension "PlatformIO IDE"
+- **VS Code**: CÃ i extension "PlatformIO IDE"
 - **CLI**: 
   ```bash
   pip install platformio
@@ -144,9 +144,9 @@ git clone https://github.com/your-repo/smartir-firmware.git
 cd smartir-firmware/Firmware
 ```
 
-**2.3. Cấu hình WiFi & MQTT**
+**2.3. Cáº¥u hÃ¬nh WiFi & MQTT**
 
-Tạo file `include/config.h`:
+Táº¡o file `include/config.h`:
 
 ```cpp
 #ifndef CONFIG_H
@@ -159,7 +159,7 @@ Tạo file `include/config.h`:
 // MQTT Configuration
 #define MQTT_HOST "your-broker.hivemq.cloud"
 #define MQTT_PORT 8883
-#define MQTT_USER "esp32_01"
+#define MQTT_USER "your-mqtt-username"
 #define MQTT_PASS "YourPassword"
 #define MQTT_CLIENT_ID "ir_hub_001"
 
@@ -169,11 +169,11 @@ Tạo file `include/config.h`:
 #endif
 ```
 
-#### Bước 3: Biên dịch và upload
+#### BÆ°á»›c 3: BiÃªn dá»‹ch vÃ  upload
 
-**3.1. Kết nối ESP32 với máy tính qua USB**
+**3.1. Káº¿t ná»‘i ESP32 vá»›i mÃ¡y tÃ­nh qua USB**
 
-**3.2. Chọn đúng cổng COM/Serial**
+**3.2. Chá»n Ä‘Ãºng cá»•ng COM/Serial**
 
 ```bash
 # Windows
@@ -183,20 +183,20 @@ pio device list
 ls /dev/tty*
 ```
 
-**3.3. Build và upload**
+**3.3. Build vÃ  upload**
 
 ```bash
 cd Firmware
 pio run --target upload
 ```
 
-**3.4. Kiểm tra Serial Monitor**
+**3.4. Kiá»ƒm tra Serial Monitor**
 
 ```bash
 pio device monitor
 ```
 
-Bạn sẽ thấy log:
+Báº¡n sáº½ tháº¥y log:
 ```
 [INFO] Booting...
 [INFO] Connecting to WiFi: TenWiFiCuaBan
@@ -206,15 +206,15 @@ Bạn sẽ thấy log:
 [INFO] System RUNNING
 ```
 
-#### Bước 4: Test IR
+#### BÆ°á»›c 4: Test IR
 
 **4.1. Test IR Transmitter**
 
-Dùng camera điện thoại để xem IR LED có sáng khi phát không (camera thấy được ánh sáng hồng ngoại).
+DÃ¹ng camera Ä‘iá»‡n thoáº¡i Ä‘á»ƒ xem IR LED cÃ³ sÃ¡ng khi phÃ¡t khÃ´ng (camera tháº¥y Ä‘Æ°á»£c Ã¡nh sÃ¡ng há»“ng ngoáº¡i).
 
 **4.2. Test IR Receiver**
 
-Dùng remote bất kỳ, ấn nút và xem Serial Monitor có log nhận tín hiệu không:
+DÃ¹ng remote báº¥t ká»³, áº¥n nÃºt vÃ  xem Serial Monitor cÃ³ log nháº­n tÃ­n hiá»‡u khÃ´ng:
 
 ```
 [INFO] IR Received: Protocol=NEC, Value=0x20DF10EF
@@ -222,29 +222,29 @@ Dùng remote bất kỳ, ấn nút và xem Serial Monitor có log nhận tín hi
 
 ---
 
-### 3.2. Cài đặt Backend Server
+### 3.2. CÃ i Ä‘áº·t Backend Server
 
-#### Bước 1: Clone source code
+#### BÆ°á»›c 1: Clone source code
 
 ```bash
 git clone https://github.com/your-repo/smartir-backend.git
 cd smartir-backend
 ```
 
-#### Bước 2: Cài đặt Python dependencies
+#### BÆ°á»›c 2: CÃ i Ä‘áº·t Python dependencies
 
 ```bash
-# Tạo virtual environment (khuyến nghị)
+# Táº¡o virtual environment (khuyáº¿n nghá»‹)
 python -m venv venv
 
-# Kích hoạt virtual environment
+# KÃ­ch hoáº¡t virtual environment
 # Windows
 venv\Scripts\activate
 
 # Linux/macOS
 source venv/bin/activate
 
-# Cài đặt packages
+# CÃ i Ä‘áº·t packages
 pip install -r requirements.txt
 ```
 
@@ -256,9 +256,9 @@ python-dotenv==1.0.0
 werkzeug==2.3.0
 ```
 
-#### Bước 3: Cấu hình môi trường
+#### BÆ°á»›c 3: Cáº¥u hÃ¬nh mÃ´i trÆ°á»ng
 
-Tạo file `.env`:
+Táº¡o file `.env`:
 
 ```env
 # Database
@@ -267,7 +267,7 @@ DB_PATH=smartir.db
 # MQTT
 MQTT_HOST=your-broker.hivemq.cloud
 MQTT_PORT=8883
-MQTT_USER=esp32_01
+MQTT_USER=your-mqtt-username
 MQTT_PASS=YourPassword
 MQTT_TLS_INSECURE=1
 
@@ -276,19 +276,19 @@ OFFLINE_SECS=30
 SEED_SIMPLE_PRESETS=1
 ```
 
-#### Bước 4: Khởi tạo database
+#### BÆ°á»›c 4: Khá»Ÿi táº¡o database
 
 ```bash
 python -c "from demo_flask.app import init_db; init_db()"
 ```
 
-Hoặc chạy server một lần (sẽ tự động khởi tạo):
+Hoáº·c cháº¡y server má»™t láº§n (sáº½ tá»± Ä‘á»™ng khá»Ÿi táº¡o):
 
 ```bash
 python demo_flask/app.py
 ```
 
-#### Bước 5: Chạy server
+#### BÆ°á»›c 5: Cháº¡y server
 
 **Development mode:**
 
@@ -296,30 +296,30 @@ python demo_flask/app.py
 python demo_flask/app.py
 ```
 
-Server chạy tại `http://0.0.0.0:5000`
+Server cháº¡y táº¡i `http://0.0.0.0:5000`
 
-**Production mode (với Gunicorn):**
+**Production mode (vá»›i Gunicorn):**
 
 ```bash
 pip install gunicorn
 gunicorn -w 4 -b 0.0.0.0:5000 demo_flask.app:app
 ```
 
-#### Bước 6: Test API
+#### BÆ°á»›c 6: Test API
 
 ```bash
 # Test health check
 curl http://localhost:5000/api/ir_hubs
 
-# Kết quả mong đợi
+# Káº¿t quáº£ mong Ä‘á»£i
 {"items": [], "offline_secs": 30}
 ```
 
-#### Bước 7: Deploy lên server (tùy chọn)
+#### BÆ°á»›c 7: Deploy lÃªn server (tÃ¹y chá»n)
 
-**Sử dụng systemd (Linux):**
+**Sá»­ dá»¥ng systemd (Linux):**
 
-Tạo file `/etc/systemd/system/smartir.service`:
+Táº¡o file `/etc/systemd/system/smartir.service`:
 
 ```ini
 [Unit]
@@ -338,7 +338,7 @@ Restart=always
 WantedBy=multi-user.target
 ```
 
-Enable và start service:
+Enable vÃ  start service:
 
 ```bash
 sudo systemctl enable smartir
@@ -348,28 +348,28 @@ sudo systemctl status smartir
 
 ---
 
-### 3.3. Cài đặt Mobile App
+### 3.3. CÃ i Ä‘áº·t Mobile App
 
-#### Bước 1: Tải ứng dụng
+#### BÆ°á»›c 1: Táº£i á»©ng dá»¥ng
 
 **Android:**
-1. Mở Google Play Store
-2. Tìm kiếm "SmartIR Control" (hoặc tên app của bạn)
-3. Nhấn "Cài đặt"
+1. Má»Ÿ Google Play Store
+2. TÃ¬m kiáº¿m "SmartIR Control" (hoáº·c tÃªn app cá»§a báº¡n)
+3. Nháº¥n "CÃ i Ä‘áº·t"
 
 **iOS:**
-1. Mở App Store
-2. Tìm kiếm "SmartIR Control"
-3. Nhấn "Tải"
+1. Má»Ÿ App Store
+2. TÃ¬m kiáº¿m "SmartIR Control"
+3. Nháº¥n "Táº£i"
 
-**Build từ source (cho developer):**
+**Build tá»« source (cho developer):**
 
 ```bash
 # Clone repo
 git clone https://github.com/your-repo/smartir-app.git
 cd smartir-app/App
 
-# Cài đặt dependencies
+# CÃ i Ä‘áº·t dependencies
 flutter pub get
 
 # Build & Run
@@ -382,245 +382,245 @@ flutter build apk --release
 flutter build ios --release
 ```
 
-#### Bước 2: Cấu hình kết nối Server
+#### BÆ°á»›c 2: Cáº¥u hÃ¬nh káº¿t ná»‘i Server
 
-Khi mở app lần đầu:
+Khi má»Ÿ app láº§n Ä‘áº§u:
 
-1. Nhập **Server URL**: `http://your-server-ip:5000`
-2. Nhấn "Kết nối"
-3. App sẽ test connection và lưu cấu hình
+1. Nháº­p **Server URL**: `http://your-server-ip:5000`
+2. Nháº¥n "Káº¿t ná»‘i"
+3. App sáº½ test connection vÃ  lÆ°u cáº¥u hÃ¬nh
 
-**Lưu ý**: Nếu server chạy trên máy local:
-- Sử dụng IP LAN (VD: `http://192.168.1.100:5000`)
-- Không dùng `localhost` vì điện thoại không thể truy cập
+**LÆ°u Ã½**: Náº¿u server cháº¡y trÃªn mÃ¡y local:
+- Sá»­ dá»¥ng IP LAN (VD: `http://192.168.1.100:5000`)
+- KhÃ´ng dÃ¹ng `localhost` vÃ¬ Ä‘iá»‡n thoáº¡i khÃ´ng thá»ƒ truy cáº­p
 
 ---
 
-## 4. HƯỚNG DẪN SỬ DỤNG
+## 4. HÆ¯á»šNG DáºªN Sá»¬ Dá»¤NG
 
-### 4.1. Thiết lập ban đầu
+### 4.1. Thiáº¿t láº­p ban Ä‘áº§u
 
-#### 4.1.1. Quét và thêm Hub
+#### 4.1.1. QuÃ©t vÃ  thÃªm Hub
 
-1. Mở app, vào tab **"Hub"**
-2. Nhấn nút **"Quét Hub"** (biểu tượng 🔍)
-3. App sẽ quét và hiển thị các Hub đang online
-4. Nhấn vào Hub muốn thêm
-5. Đặt tên cho Hub (VD: "Hub phòng khách")
-6. Nhấn **"Lưu"**
+1. Má»Ÿ app, vÃ o tab **"Hub"**
+2. Nháº¥n nÃºt **"QuÃ©t Hub"** (biá»ƒu tÆ°á»£ng ðŸ”)
+3. App sáº½ quÃ©t vÃ  hiá»ƒn thá»‹ cÃ¡c Hub Ä‘ang online
+4. Nháº¥n vÃ o Hub muá»‘n thÃªm
+5. Äáº·t tÃªn cho Hub (VD: "Hub phÃ²ng khÃ¡ch")
+6. Nháº¥n **"LÆ°u"**
 
-**Kiểm tra trạng thái Hub:**
-- ✅ **Online**: Chấm xanh, Hub đang hoạt động
-- ❌ **Offline**: Chấm đỏ, Hub mất kết nối
+**Kiá»ƒm tra tráº¡ng thÃ¡i Hub:**
+- âœ… **Online**: Cháº¥m xanh, Hub Ä‘ang hoáº¡t Ä‘á»™ng
+- âŒ **Offline**: Cháº¥m Ä‘á», Hub máº¥t káº¿t ná»‘i
 
-### 4.2. Thêm thiết bị
+### 4.2. ThÃªm thiáº¿t bá»‹
 
-Có 2 cách thêm thiết bị:
+CÃ³ 2 cÃ¡ch thÃªm thiáº¿t bá»‹:
 
-#### Cách 1: Sử dụng Preset có sẵn
+#### CÃ¡ch 1: Sá»­ dá»¥ng Preset cÃ³ sáºµn
 
-**Phù hợp**: Các thiết bị phổ biến đã có preset (Daikin, LG, Samsung, Panasonic...)
+**PhÃ¹ há»£p**: CÃ¡c thiáº¿t bá»‹ phá»• biáº¿n Ä‘Ã£ cÃ³ preset (Daikin, LG, Samsung, Panasonic...)
 
-**Các bước:**
+**CÃ¡c bÆ°á»›c:**
 
-1. Vào tab **"Thiết bị"**
-2. Nhấn nút **"+"** (Thêm thiết bị)
-3. Chọn **"Thêm từ Preset"**
-4. Chọn:
-   - **Loại thiết bị**: AC, TV, hoặc Fan
-   - **Hãng**: Chọn hãng thiết bị của bạn
-   - **Model**: Chọn model (nếu có)
-5. Chọn **Hub** điều khiển thiết bị này
-6. Chọn **Phòng** (VD: "Phòng khách", "Phòng ngủ")
-7. Đặt **Tên thiết bị** (VD: "Điều hòa phòng ngủ")
-8. Nhấn **"Lưu"**
+1. VÃ o tab **"Thiáº¿t bá»‹"**
+2. Nháº¥n nÃºt **"+"** (ThÃªm thiáº¿t bá»‹)
+3. Chá»n **"ThÃªm tá»« Preset"**
+4. Chá»n:
+   - **Loáº¡i thiáº¿t bá»‹**: AC, TV, hoáº·c Fan
+   - **HÃ£ng**: Chá»n hÃ£ng thiáº¿t bá»‹ cá»§a báº¡n
+   - **Model**: Chá»n model (náº¿u cÃ³)
+5. Chá»n **Hub** Ä‘iá»u khiá»ƒn thiáº¿t bá»‹ nÃ y
+6. Chá»n **PhÃ²ng** (VD: "PhÃ²ng khÃ¡ch", "PhÃ²ng ngá»§")
+7. Äáº·t **TÃªn thiáº¿t bá»‹** (VD: "Äiá»u hÃ²a phÃ²ng ngá»§")
+8. Nháº¥n **"LÆ°u"**
 
-**Kiểm tra:**
-- Vào thiết bị vừa tạo
-- Thử nhấn nút **"Power"**
-- Nếu thiết bị không phản ứng → Thử preset khác hoặc dùng Cách 2
+**Kiá»ƒm tra:**
+- VÃ o thiáº¿t bá»‹ vá»«a táº¡o
+- Thá»­ nháº¥n nÃºt **"Power"**
+- Náº¿u thiáº¿t bá»‹ khÃ´ng pháº£n á»©ng â†’ Thá»­ preset khÃ¡c hoáº·c dÃ¹ng CÃ¡ch 2
 
-#### Cách 2: Thiết bị tùy chỉnh (Học lệnh)
+#### CÃ¡ch 2: Thiáº¿t bá»‹ tÃ¹y chá»‰nh (Há»c lá»‡nh)
 
-**Phù hợp**: Thiết bị không có trong preset, hoặc preset không hoạt động
+**PhÃ¹ há»£p**: Thiáº¿t bá»‹ khÃ´ng cÃ³ trong preset, hoáº·c preset khÃ´ng hoáº¡t Ä‘á»™ng
 
-**Các bước:**
+**CÃ¡c bÆ°á»›c:**
 
-1. Vào tab **"Thiết bị"**
-2. Nhấn nút **"+"**
-3. Chọn **"Thiết bị tùy chỉnh"**
-4. Chọn:
-   - **Loại thiết bị**: AC, TV, hoặc Fan
-   - **Hub**: Hub điều khiển
-   - **Phòng**: Phòng đặt thiết bị
-   - **Tên**: Tên thiết bị
-5. Nhấn **"Tạo"**
-6. Thiết bị được tạo với các nút trống, cần học từng nút
+1. VÃ o tab **"Thiáº¿t bá»‹"**
+2. Nháº¥n nÃºt **"+"**
+3. Chá»n **"Thiáº¿t bá»‹ tÃ¹y chá»‰nh"**
+4. Chá»n:
+   - **Loáº¡i thiáº¿t bá»‹**: AC, TV, hoáº·c Fan
+   - **Hub**: Hub Ä‘iá»u khiá»ƒn
+   - **PhÃ²ng**: PhÃ²ng Ä‘áº·t thiáº¿t bá»‹
+   - **TÃªn**: TÃªn thiáº¿t bá»‹
+5. Nháº¥n **"Táº¡o"**
+6. Thiáº¿t bá»‹ Ä‘Æ°á»£c táº¡o vá»›i cÃ¡c nÃºt trá»‘ng, cáº§n há»c tá»«ng nÃºt
 
-**Học lệnh cho từng nút:**
+**Há»c lá»‡nh cho tá»«ng nÃºt:**
 
-Xem mục [4.3. Học lệnh IR](#43-học-lệnh-ir)
+Xem má»¥c [4.3. Há»c lá»‡nh IR](#43-há»c-lá»‡nh-ir)
 
-### 4.3. Học lệnh IR
+### 4.3. Há»c lá»‡nh IR
 
-#### Chuẩn bị:
-- Remote vật lý của thiết bị
-- Hub ESP32 đã online
-- Đặt remote cách Hub khoảng 5-10cm, hướng thẳng vào IR Receiver
+#### Chuáº©n bá»‹:
+- Remote váº­t lÃ½ cá»§a thiáº¿t bá»‹
+- Hub ESP32 Ä‘Ã£ online
+- Äáº·t remote cÃ¡ch Hub khoáº£ng 5-10cm, hÆ°á»›ng tháº³ng vÃ o IR Receiver
 
-#### Các bước:
+#### CÃ¡c bÆ°á»›c:
 
-1. Vào thiết bị cần học lệnh
-2. Nhấn vào nút muốn học (VD: "Power")
-3. Chọn **"Học lệnh"** (biểu tượng 🎓)
-4. Màn hình hiển thị: **"Hướng remote vào Hub và ấn nút..."**
-5. Ấn nút tương ứng trên remote vật lý
-6. Khi học thành công, màn hình hiển thị:
-   - ✅ **"Học thành công!"**
-   - Thông tin lệnh: Protocol (VD: NEC), Value (VD: 0x20DF10EF)
-7. Nhấn **"Lưu"**
-8. Lặp lại cho các nút khác
+1. VÃ o thiáº¿t bá»‹ cáº§n há»c lá»‡nh
+2. Nháº¥n vÃ o nÃºt muá»‘n há»c (VD: "Power")
+3. Chá»n **"Há»c lá»‡nh"** (biá»ƒu tÆ°á»£ng ðŸŽ“)
+4. MÃ n hÃ¬nh hiá»ƒn thá»‹: **"HÆ°á»›ng remote vÃ o Hub vÃ  áº¥n nÃºt..."**
+5. áº¤n nÃºt tÆ°Æ¡ng á»©ng trÃªn remote váº­t lÃ½
+6. Khi há»c thÃ nh cÃ´ng, mÃ n hÃ¬nh hiá»ƒn thá»‹:
+   - âœ… **"Há»c thÃ nh cÃ´ng!"**
+   - ThÃ´ng tin lá»‡nh: Protocol (VD: NEC), Value (VD: 0x20DF10EF)
+7. Nháº¥n **"LÆ°u"**
+8. Láº·p láº¡i cho cÃ¡c nÃºt khÃ¡c
 
 **Tips:**
-- Nếu học không thành công, thử lại và đảm bảo:
-  - Remote đủ pin
-  - Hướng thẳng vào IR Receiver
-  - Ấn nút chắc chắn, giữ khoảng 1 giây
-- Một số remote AC phức tạp có thể cần học nhiều lần
+- Náº¿u há»c khÃ´ng thÃ nh cÃ´ng, thá»­ láº¡i vÃ  Ä‘áº£m báº£o:
+  - Remote Ä‘á»§ pin
+  - HÆ°á»›ng tháº³ng vÃ o IR Receiver
+  - áº¤n nÃºt cháº¯c cháº¯n, giá»¯ khoáº£ng 1 giÃ¢y
+- Má»™t sá»‘ remote AC phá»©c táº¡p cÃ³ thá»ƒ cáº§n há»c nhiá»u láº§n
 
-### 4.4. Điều khiển thiết bị
+### 4.4. Äiá»u khiá»ƒn thiáº¿t bá»‹
 
-#### 4.4.1. Điều khiển thủ công
+#### 4.4.1. Äiá»u khiá»ƒn thá»§ cÃ´ng
 
-1. Vào tab **"Thiết bị"**
-2. Chọn thiết bị muốn điều khiển
-3. Giao diện hiển thị các nút chức năng theo loại thiết bị:
+1. VÃ o tab **"Thiáº¿t bá»‹"**
+2. Chá»n thiáº¿t bá»‹ muá»‘n Ä‘iá»u khiá»ƒn
+3. Giao diá»‡n hiá»ƒn thá»‹ cÃ¡c nÃºt chá»©c nÄƒng theo loáº¡i thiáº¿t bá»‹:
 
-**Điều hòa (AC):**
-- 🔴 **Power**: Bật/tắt
-- 🌡️ **Temp +/-**: Tăng/giảm nhiệt độ
-- 🔄 **Mode**: Chế độ (Cool, Heat, Dry, Fan, Auto)
-- 💨 **Fan Speed**: Tốc độ quạt
-- 🎯 **Swing**: Hướng gió
+**Äiá»u hÃ²a (AC):**
+- ðŸ”´ **Power**: Báº­t/táº¯t
+- ðŸŒ¡ï¸ **Temp +/-**: TÄƒng/giáº£m nhiá»‡t Ä‘á»™
+- ðŸ”„ **Mode**: Cháº¿ Ä‘á»™ (Cool, Heat, Dry, Fan, Auto)
+- ðŸ’¨ **Fan Speed**: Tá»‘c Ä‘á»™ quáº¡t
+- ðŸŽ¯ **Swing**: HÆ°á»›ng giÃ³
 
 **Tivi (TV):**
-- 🔴 **Power**: Bật/tắt
-- 🔇 **Mute**: Tắt tiếng
-- 🔊 **Vol +/-**: Âm lượng
-- 📺 **CH +/-**: Chuyển kênh
-- ⬆️⬇️⬅️➡️ **Navigation**: Điều hướng
-- ✅ **OK**: Xác nhận
-- 🏠 **Home**: Về trang chủ
-- ↩️ **Back**: Quay lại
+- ðŸ”´ **Power**: Báº­t/táº¯t
+- ðŸ”‡ **Mute**: Táº¯t tiáº¿ng
+- ðŸ”Š **Vol +/-**: Ã‚m lÆ°á»£ng
+- ðŸ“º **CH +/-**: Chuyá»ƒn kÃªnh
+- â¬†ï¸â¬‡ï¸â¬…ï¸âž¡ï¸ **Navigation**: Äiá»u hÆ°á»›ng
+- âœ… **OK**: XÃ¡c nháº­n
+- ðŸ  **Home**: Vá» trang chá»§
+- â†©ï¸ **Back**: Quay láº¡i
 
-**Quạt (Fan):**
-- 🔴 **Power**: Bật/tắt
-- 🔄 **Mode**: Chế độ (Normal, Natural, Sleep)
-- 💨 **Speed +/-**: Tốc độ
-- 🌀 **Swing**: Dao động
-- ⏰ **Timer**: Hẹn giờ
+**Quáº¡t (Fan):**
+- ðŸ”´ **Power**: Báº­t/táº¯t
+- ðŸ”„ **Mode**: Cháº¿ Ä‘á»™ (Normal, Natural, Sleep)
+- ðŸ’¨ **Speed +/-**: Tá»‘c Ä‘á»™
+- ðŸŒ€ **Swing**: Dao Ä‘á»™ng
+- â° **Timer**: Háº¹n giá»
 
-4. Nhấn nút tương ứng
-5. Hub sẽ phát tín hiệu IR đến thiết bị
-6. App hiển thị trạng thái:
-   - ⏳ **"Đang gửi..."**
-   - ✅ **"Thành công"**
-   - ❌ **"Thất bại"** (nếu Hub offline hoặc lỗi)
+4. Nháº¥n nÃºt tÆ°Æ¡ng á»©ng
+5. Hub sáº½ phÃ¡t tÃ­n hiá»‡u IR Ä‘áº¿n thiáº¿t bá»‹
+6. App hiá»ƒn thá»‹ tráº¡ng thÃ¡i:
+   - â³ **"Äang gá»­i..."**
+   - âœ… **"ThÃ nh cÃ´ng"**
+   - âŒ **"Tháº¥t báº¡i"** (náº¿u Hub offline hoáº·c lá»—i)
 
-#### 4.4.2. Tạo Scene (Kịch bản)
+#### 4.4.2. Táº¡o Scene (Ká»‹ch báº£n)
 
-**Chức năng**: Gộp nhiều lệnh thành một kịch bản (VD: "Đi ngủ" = Tắt TV + Bật AC 26°C + Tắt đèn)
+**Chá»©c nÄƒng**: Gá»™p nhiá»u lá»‡nh thÃ nh má»™t ká»‹ch báº£n (VD: "Äi ngá»§" = Táº¯t TV + Báº­t AC 26Â°C + Táº¯t Ä‘Ã¨n)
 
-**Các bước:**
+**CÃ¡c bÆ°á»›c:**
 
-1. Vào tab **"Scene"**
-2. Nhấn **"+"** (Tạo scene mới)
-3. Đặt tên scene (VD: "Đi ngủ", "Ra khỏi nhà")
-4. Chọn biểu tượng
-5. Thêm các lệnh:
-   - Nhấn **"Thêm lệnh"**
-   - Chọn thiết bị
-   - Chọn nút (VD: "Power Off")
-   - Lặp lại cho các lệnh khác
-6. Nhấn **"Lưu"**
+1. VÃ o tab **"Scene"**
+2. Nháº¥n **"+"** (Táº¡o scene má»›i)
+3. Äáº·t tÃªn scene (VD: "Äi ngá»§", "Ra khá»i nhÃ ")
+4. Chá»n biá»ƒu tÆ°á»£ng
+5. ThÃªm cÃ¡c lá»‡nh:
+   - Nháº¥n **"ThÃªm lá»‡nh"**
+   - Chá»n thiáº¿t bá»‹
+   - Chá»n nÃºt (VD: "Power Off")
+   - Láº·p láº¡i cho cÃ¡c lá»‡nh khÃ¡c
+6. Nháº¥n **"LÆ°u"**
 
-**Chạy scene:**
-- Vào tab **"Scene"**
-- Nhấn vào scene muốn chạy
-- App sẽ thực thi lần lượt các lệnh
+**Cháº¡y scene:**
+- VÃ o tab **"Scene"**
+- Nháº¥n vÃ o scene muá»‘n cháº¡y
+- App sáº½ thá»±c thi láº§n lÆ°á»£t cÃ¡c lá»‡nh
 
-### 4.5. Quản lý thiết bị
+### 4.5. Quáº£n lÃ½ thiáº¿t bá»‹
 
-#### 4.5.1. Chỉnh sửa thiết bị
+#### 4.5.1. Chá»‰nh sá»­a thiáº¿t bá»‹
 
-1. Vào tab **"Thiết bị"**
-2. Nhấn giữ vào thiết bị muốn chỉnh sửa
-3. Chọn **"Chỉnh sửa"** (biểu tượng ✏️)
-4. Có thể thay đổi:
-   - Tên thiết bị
-   - Phòng
-   - Biểu tượng
-5. Nhấn **"Lưu"**
+1. VÃ o tab **"Thiáº¿t bá»‹"**
+2. Nháº¥n giá»¯ vÃ o thiáº¿t bá»‹ muá»‘n chá»‰nh sá»­a
+3. Chá»n **"Chá»‰nh sá»­a"** (biá»ƒu tÆ°á»£ng âœï¸)
+4. CÃ³ thá»ƒ thay Ä‘á»•i:
+   - TÃªn thiáº¿t bá»‹
+   - PhÃ²ng
+   - Biá»ƒu tÆ°á»£ng
+5. Nháº¥n **"LÆ°u"**
 
-#### 4.5.2. Xóa thiết bị
+#### 4.5.2. XÃ³a thiáº¿t bá»‹
 
-1. Nhấn giữ vào thiết bị
-2. Chọn **"Xóa"** (biểu tượng 🗑️)
-3. Xác nhận xóa
+1. Nháº¥n giá»¯ vÃ o thiáº¿t bá»‹
+2. Chá»n **"XÃ³a"** (biá»ƒu tÆ°á»£ng ðŸ—‘ï¸)
+3. XÃ¡c nháº­n xÃ³a
 
-**Lưu ý**: Xóa thiết bị sẽ xóa tất cả lệnh đã học và cấu hình liên quan.
+**LÆ°u Ã½**: XÃ³a thiáº¿t bá»‹ sáº½ xÃ³a táº¥t cáº£ lá»‡nh Ä‘Ã£ há»c vÃ  cáº¥u hÃ¬nh liÃªn quan.
 
-#### 4.5.3. Tùy chỉnh ánh xạ nút
+#### 4.5.3. TÃ¹y chá»‰nh Ã¡nh xáº¡ nÃºt
 
-**Chức năng**: Thay đổi nút nào thực thi lệnh nào
+**Chá»©c nÄƒng**: Thay Ä‘á»•i nÃºt nÃ o thá»±c thi lá»‡nh nÃ o
 
-**Các bước:**
+**CÃ¡c bÆ°á»›c:**
 
-1. Vào thiết bị
-2. Nhấn **"Cài đặt"** (⚙️)
-3. Chọn **"Ánh xạ nút"**
-4. Chọn nút muốn thay đổi (VD: "Nút 1")
-5. Chọn lệnh tương ứng (VD: "power_command")
-6. Nhấn **"Lưu"**
+1. VÃ o thiáº¿t bá»‹
+2. Nháº¥n **"CÃ i Ä‘áº·t"** (âš™ï¸)
+3. Chá»n **"Ãnh xáº¡ nÃºt"**
+4. Chá»n nÃºt muá»‘n thay Ä‘á»•i (VD: "NÃºt 1")
+5. Chá»n lá»‡nh tÆ°Æ¡ng á»©ng (VD: "power_command")
+6. Nháº¥n **"LÆ°u"**
 
-### 4.6. Cập nhật Firmware (OTA)
+### 4.6. Cáº­p nháº­t Firmware (OTA)
 
-**Dành cho**: Admin/quản trị viên
+**DÃ nh cho**: Admin/quáº£n trá»‹ viÃªn
 
-#### 4.6.1. Upload firmware mới
+#### 4.6.1. Upload firmware má»›i
 
-1. Vào tab **"Cài đặt"**
-2. Chọn **"OTA Management"**
-3. Nhấn **"Upload Firmware"**
-4. Chọn file `.bin` từ máy tính
-5. Nhập version (VD: "1.2.0")
-6. Nhấn **"Upload"**
-7. Đợi upload hoàn tất
+1. VÃ o tab **"CÃ i Ä‘áº·t"**
+2. Chá»n **"OTA Management"**
+3. Nháº¥n **"Upload Firmware"**
+4. Chá»n file `.bin` tá»« mÃ¡y tÃ­nh
+5. Nháº­p version (VD: "1.2.0")
+6. Nháº¥n **"Upload"**
+7. Äá»£i upload hoÃ n táº¥t
 
-#### 4.6.2. Kích hoạt OTA cho Hub
+#### 4.6.2. KÃ­ch hoáº¡t OTA cho Hub
 
-1. Vào tab **"Hub"**
-2. Chọn Hub muốn cập nhật
-3. Nhấn **"⋮"** (menu)
-4. Chọn **"Cập nhật Firmware"**
-5. Chọn version muốn cập nhật
-6. Xác nhận
+1. VÃ o tab **"Hub"**
+2. Chá»n Hub muá»‘n cáº­p nháº­t
+3. Nháº¥n **"â‹®"** (menu)
+4. Chá»n **"Cáº­p nháº­t Firmware"**
+5. Chá»n version muá»‘n cáº­p nháº­t
+6. XÃ¡c nháº­n
 
-**Quá trình OTA:**
-- Hub tải firmware từ server
-- Ghi vào Flash
-- Tự động khởi động lại
-- Sau khoảng 1-2 phút, Hub sẽ online trở lại với version mới
+**QuÃ¡ trÃ¬nh OTA:**
+- Hub táº£i firmware tá»« server
+- Ghi vÃ o Flash
+- Tá»± Ä‘á»™ng khá»Ÿi Ä‘á»™ng láº¡i
+- Sau khoáº£ng 1-2 phÃºt, Hub sáº½ online trá»Ÿ láº¡i vá»›i version má»›i
 
-**Lưu ý**: 
-- Không ngắt nguồn Hub trong khi OTA
-- Đảm bảo WiFi ổn định
+**LÆ°u Ã½**: 
+- KhÃ´ng ngáº¯t nguá»“n Hub trong khi OTA
+- Äáº£m báº£o WiFi á»•n Ä‘á»‹nh
 
-### 4.7. Sao lưu & Khôi phục
+### 4.7. Sao lÆ°u & KhÃ´i phá»¥c
 
-#### 4.7.1. Sao lưu dữ liệu
+#### 4.7.1. Sao lÆ°u dá»¯ liá»‡u
 
-**Trên server:**
+**TrÃªn server:**
 
 ```bash
 # Backup database
@@ -630,7 +630,7 @@ cp smartir.db smartir_backup_$(date +%Y%m%d).db
 tar -czf firmware_backup_$(date +%Y%m%d).tar.gz firmware_files/
 ```
 
-#### 4.7.2. Khôi phục dữ liệu
+#### 4.7.2. KhÃ´i phá»¥c dá»¯ liá»‡u
 
 ```bash
 # Restore database
@@ -642,197 +642,197 @@ tar -xzf firmware_backup_20260128.tar.gz
 
 ---
 
-## 5. XỬ LÝ SỰ CỐ
+## 5. Xá»¬ LÃ Sá»° Cá»
 
-### 5.1. Hub không kết nối được WiFi
+### 5.1. Hub khÃ´ng káº¿t ná»‘i Ä‘Æ°á»£c WiFi
 
-**Triệu chứng**: LED nháy nhanh, không kết nối được server
+**Triá»‡u chá»©ng**: LED nhÃ¡y nhanh, khÃ´ng káº¿t ná»‘i Ä‘Æ°á»£c server
 
-**Nguyên nhân & Giải pháp:**
+**NguyÃªn nhÃ¢n & Giáº£i phÃ¡p:**
 
-1. **Sai tên WiFi hoặc mật khẩu**
-   - Kiểm tra lại `WIFI_SSID` và `WIFI_PASSWORD` trong `config.h`
-   - Đảm bảo không có ký tự đặc biệt gây lỗi
+1. **Sai tÃªn WiFi hoáº·c máº­t kháº©u**
+   - Kiá»ƒm tra láº¡i `WIFI_SSID` vÃ  `WIFI_PASSWORD` trong `config.h`
+   - Äáº£m báº£o khÃ´ng cÃ³ kÃ½ tá»± Ä‘áº·c biá»‡t gÃ¢y lá»—i
    - Re-upload firmware
 
 2. **WiFi 5GHz**
-   - ESP32 chỉ hỗ trợ WiFi 2.4GHz
-   - Đảm bảo router phát sóng 2.4GHz
-   - Hoặc tạo một mạng 2.4GHz riêng
+   - ESP32 chá»‰ há»— trá»£ WiFi 2.4GHz
+   - Äáº£m báº£o router phÃ¡t sÃ³ng 2.4GHz
+   - Hoáº·c táº¡o má»™t máº¡ng 2.4GHz riÃªng
 
-3. **Tín hiệu yếu**
-   - Đặt Hub gần router hơn
-   - Sử dụng WiFi extender
+3. **TÃ­n hiá»‡u yáº¿u**
+   - Äáº·t Hub gáº§n router hÆ¡n
+   - Sá»­ dá»¥ng WiFi extender
 
-4. **Router chặn thiết bị**
-   - Kiểm tra MAC filtering trên router
-   - Whitelist MAC address của ESP32
+4. **Router cháº·n thiáº¿t bá»‹**
+   - Kiá»ƒm tra MAC filtering trÃªn router
+   - Whitelist MAC address cá»§a ESP32
 
-**Cách reset WiFi:**
+**CÃ¡ch reset WiFi:**
 
-Nhấn giữ nút Reset trên Hub 10 giây, LED sẽ nháy để báo hiệu reset. Hub sẽ vào chế độ cấu hình WiFi.
+Nháº¥n giá»¯ nÃºt Reset trÃªn Hub 10 giÃ¢y, LED sáº½ nhÃ¡y Ä‘á»ƒ bÃ¡o hiá»‡u reset. Hub sáº½ vÃ o cháº¿ Ä‘á»™ cáº¥u hÃ¬nh WiFi.
 
-### 5.2. Hub kết nối WiFi nhưng không kết nối MQTT
+### 5.2. Hub káº¿t ná»‘i WiFi nhÆ°ng khÃ´ng káº¿t ná»‘i MQTT
 
-**Triệu chứng**: Hub có IP, nhưng không giao tiếp được với server
+**Triá»‡u chá»©ng**: Hub cÃ³ IP, nhÆ°ng khÃ´ng giao tiáº¿p Ä‘Æ°á»£c vá»›i server
 
-**Nguyên nhân & Giải pháp:**
+**NguyÃªn nhÃ¢n & Giáº£i phÃ¡p:**
 
-1. **Sai thông tin MQTT**
-   - Kiểm tra `MQTT_HOST`, `MQTT_PORT`, `MQTT_USER`, `MQTT_PASS`
-   - Test kết nối bằng MQTT client (VD: MQTT Explorer)
+1. **Sai thÃ´ng tin MQTT**
+   - Kiá»ƒm tra `MQTT_HOST`, `MQTT_PORT`, `MQTT_USER`, `MQTT_PASS`
+   - Test káº¿t ná»‘i báº±ng MQTT client (VD: MQTT Explorer)
 
-2. **Firewall chặn port 8883**
-   - Kiểm tra firewall của router/server
-   - Mở port 8883 cho outbound connection
+2. **Firewall cháº·n port 8883**
+   - Kiá»ƒm tra firewall cá»§a router/server
+   - Má»Ÿ port 8883 cho outbound connection
 
-3. **Certificate lỗi**
-   - Nếu sử dụng TLS/SSL, kiểm tra certificate
-   - Thử bật `MQTT_TLS_INSECURE=1` để test
+3. **Certificate lá»—i**
+   - Náº¿u sá»­ dá»¥ng TLS/SSL, kiá»ƒm tra certificate
+   - Thá»­ báº­t `MQTT_TLS_INSECURE=1` Ä‘á»ƒ test
 
 4. **MQTT Broker offline**
-   - Kiểm tra HiveMQ Cloud dashboard
-   - Hoặc kiểm tra Mosquitto server đang chạy
+   - Kiá»ƒm tra HiveMQ Cloud dashboard
+   - Hoáº·c kiá»ƒm tra Mosquitto server Ä‘ang cháº¡y
 
-### 5.3. Thiết bị không phản ứng với lệnh IR
+### 5.3. Thiáº¿t bá»‹ khÃ´ng pháº£n á»©ng vá»›i lá»‡nh IR
 
-**Triệu chứng**: Ấn nút trên app nhưng thiết bị không phản ứng
+**Triá»‡u chá»©ng**: áº¤n nÃºt trÃªn app nhÆ°ng thiáº¿t bá»‹ khÃ´ng pháº£n á»©ng
 
-**Nguyên nhân & Giải pháp:**
+**NguyÃªn nhÃ¢n & Giáº£i phÃ¡p:**
 
-1. **IR LED không hoạt động**
-   - Kiểm tra kết nối IR LED
-   - Dùng camera điện thoại xem LED có sáng không
-   - Kiểm tra transistor và điện trở
-   - Thử đổi IR LED mới
+1. **IR LED khÃ´ng hoáº¡t Ä‘á»™ng**
+   - Kiá»ƒm tra káº¿t ná»‘i IR LED
+   - DÃ¹ng camera Ä‘iá»‡n thoáº¡i xem LED cÃ³ sÃ¡ng khÃ´ng
+   - Kiá»ƒm tra transistor vÃ  Ä‘iá»‡n trá»Ÿ
+   - Thá»­ Ä‘á»•i IR LED má»›i
 
-2. **Khoảng cách quá xa**
-   - Đặt Hub gần thiết bị hơn (< 5m)
-   - Đảm bảo không có vật cản
+2. **Khoáº£ng cÃ¡ch quÃ¡ xa**
+   - Äáº·t Hub gáº§n thiáº¿t bá»‹ hÆ¡n (< 5m)
+   - Äáº£m báº£o khÃ´ng cÃ³ váº­t cáº£n
 
-3. **Sai lệnh IR**
-   - Lệnh học bị sai → Học lại
-   - Sai preset → Chọn preset khác hoặc dùng custom device
+3. **Sai lá»‡nh IR**
+   - Lá»‡nh há»c bá»‹ sai â†’ Há»c láº¡i
+   - Sai preset â†’ Chá»n preset khÃ¡c hoáº·c dÃ¹ng custom device
 
 4. **Hub offline**
-   - Kiểm tra Hub đang online trong app
-   - Khởi động lại Hub
+   - Kiá»ƒm tra Hub Ä‘ang online trong app
+   - Khá»Ÿi Ä‘á»™ng láº¡i Hub
 
-### 5.4. Không học được lệnh IR
+### 5.4. KhÃ´ng há»c Ä‘Æ°á»£c lá»‡nh IR
 
-**Triệu chứng**: Ấn nút trên remote nhưng Hub không nhận
+**Triá»‡u chá»©ng**: áº¤n nÃºt trÃªn remote nhÆ°ng Hub khÃ´ng nháº­n
 
-**Nguyên nhân & Giải pháp:**
+**NguyÃªn nhÃ¢n & Giáº£i phÃ¡p:**
 
-1. **IR Receiver không hoạt động**
-   - Kiểm tra kết nối IR Receiver
-   - Kiểm tra nguồn 3.3V
-   - Thử đổi IR Receiver mới
+1. **IR Receiver khÃ´ng hoáº¡t Ä‘á»™ng**
+   - Kiá»ƒm tra káº¿t ná»‘i IR Receiver
+   - Kiá»ƒm tra nguá»“n 3.3V
+   - Thá»­ Ä‘á»•i IR Receiver má»›i
 
-2. **Remote hết pin**
+2. **Remote háº¿t pin**
    - Thay pin remote
-   - Thử remote khác
+   - Thá»­ remote khÃ¡c
 
-3. **Khoảng cách quá xa**
-   - Đặt remote cách Hub 5-10cm
-   - Hướng thẳng vào IR Receiver
+3. **Khoáº£ng cÃ¡ch quÃ¡ xa**
+   - Äáº·t remote cÃ¡ch Hub 5-10cm
+   - HÆ°á»›ng tháº³ng vÃ o IR Receiver
 
-4. **Ấn nút không đủ lâu**
-   - Ấn và giữ nút khoảng 1 giây
-   - Một số remote cần giữ lâu hơn
+4. **áº¤n nÃºt khÃ´ng Ä‘á»§ lÃ¢u**
+   - áº¤n vÃ  giá»¯ nÃºt khoáº£ng 1 giÃ¢y
+   - Má»™t sá»‘ remote cáº§n giá»¯ lÃ¢u hÆ¡n
 
-### 5.5. App không kết nối được Server
+### 5.5. App khÃ´ng káº¿t ná»‘i Ä‘Æ°á»£c Server
 
-**Triệu chứng**: Lỗi "Cannot connect to server"
+**Triá»‡u chá»©ng**: Lá»—i "Cannot connect to server"
 
-**Nguyên nhân & Giải pháp:**
+**NguyÃªn nhÃ¢n & Giáº£i phÃ¡p:**
 
 1. **Sai URL server**
-   - Kiểm tra lại URL: `http://IP:5000`
-   - Không dùng `https` nếu server không có SSL
-   - Không dùng `localhost` (dùng IP LAN)
+   - Kiá»ƒm tra láº¡i URL: `http://IP:5000`
+   - KhÃ´ng dÃ¹ng `https` náº¿u server khÃ´ng cÃ³ SSL
+   - KhÃ´ng dÃ¹ng `localhost` (dÃ¹ng IP LAN)
 
 2. **Server offline**
-   - Kiểm tra server đang chạy:
+   - Kiá»ƒm tra server Ä‘ang cháº¡y:
      ```bash
      ps aux | grep python
-     # hoặc
+     # hoáº·c
      systemctl status smartir
      ```
-   - Khởi động lại server nếu cần
+   - Khá»Ÿi Ä‘á»™ng láº¡i server náº¿u cáº§n
 
-3. **Firewall chặn port 5000**
-   - Tạm thời tắt firewall để test
-   - Mở port 5000:
+3. **Firewall cháº·n port 5000**
+   - Táº¡m thá»i táº¯t firewall Ä‘á»ƒ test
+   - Má»Ÿ port 5000:
      ```bash
      # Linux (ufw)
      sudo ufw allow 5000
      
      # Windows
-     # Control Panel → Firewall → Advanced settings → Inbound Rules → New Rule
+     # Control Panel â†’ Firewall â†’ Advanced settings â†’ Inbound Rules â†’ New Rule
      ```
 
-4. **Điện thoại không cùng mạng LAN**
-   - Đảm bảo điện thoại kết nối cùng WiFi với server
-   - Hoặc sử dụng IP public + port forwarding
+4. **Äiá»‡n thoáº¡i khÃ´ng cÃ¹ng máº¡ng LAN**
+   - Äáº£m báº£o Ä‘iá»‡n thoáº¡i káº¿t ná»‘i cÃ¹ng WiFi vá»›i server
+   - Hoáº·c sá»­ dá»¥ng IP public + port forwarding
 
-### 5.6. OTA Update thất bại
+### 5.6. OTA Update tháº¥t báº¡i
 
-**Triệu chứng**: Hub không cập nhật được firmware
+**Triá»‡u chá»©ng**: Hub khÃ´ng cáº­p nháº­t Ä‘Æ°á»£c firmware
 
-**Nguyên nhân & Giải pháp:**
+**NguyÃªn nhÃ¢n & Giáº£i phÃ¡p:**
 
-1. **File firmware lỗi**
-   - Upload lại file firmware
-   - Đảm bảo file `.bin` đúng (build từ PlatformIO)
+1. **File firmware lá»—i**
+   - Upload láº¡i file firmware
+   - Äáº£m báº£o file `.bin` Ä‘Ãºng (build tá»« PlatformIO)
 
-2. **MD5 không khớp**
+2. **MD5 khÃ´ng khá»›p**
    - Re-upload firmware
-   - Server sẽ tự động tính lại MD5
+   - Server sáº½ tá»± Ä‘á»™ng tÃ­nh láº¡i MD5
 
-3. **WiFi bị ngắt**
-   - Đảm bảo WiFi ổn định
-   - Thử lại khi mạng tốt hơn
+3. **WiFi bá»‹ ngáº¯t**
+   - Äáº£m báº£o WiFi á»•n Ä‘á»‹nh
+   - Thá»­ láº¡i khi máº¡ng tá»‘t hÆ¡n
 
-4. **Không đủ dung lượng Flash**
-   - ESP32 cần ít nhất 2MB Flash cho OTA
-   - Kiểm tra kích thước firmware (không quá 1.5MB)
+4. **KhÃ´ng Ä‘á»§ dung lÆ°á»£ng Flash**
+   - ESP32 cáº§n Ã­t nháº¥t 2MB Flash cho OTA
+   - Kiá»ƒm tra kÃ­ch thÆ°á»›c firmware (khÃ´ng quÃ¡ 1.5MB)
 
-5. **Firmware không khởi động**
-   - Firmware mới có lỗi
-   - ESP32 sẽ tự động rollback về firmware cũ
-   - Kiểm tra lỗi trong code, sửa và build lại
+5. **Firmware khÃ´ng khá»Ÿi Ä‘á»™ng**
+   - Firmware má»›i cÃ³ lá»—i
+   - ESP32 sáº½ tá»± Ä‘á»™ng rollback vá» firmware cÅ©
+   - Kiá»ƒm tra lá»—i trong code, sá»­a vÃ  build láº¡i
 
 ---
 
-## 6. CÂU HỎI THƯỜNG GẶP
+## 6. CÃ‚U Há»ŽI THÆ¯á»œNG Gáº¶P
 
-### Q1: Tôi có thể điều khiển bao nhiêu thiết bị với một Hub?
+### Q1: TÃ´i cÃ³ thá»ƒ Ä‘iá»u khiá»ƒn bao nhiÃªu thiáº¿t bá»‹ vá»›i má»™t Hub?
 
-**A**: Không giới hạn về mặt lý thuyết, nhưng thực tế phụ thuộc vào:
-- **Phạm vi IR**: 5-8m, thiết bị trong phạm vi mới điều khiển được
-- **RAM của ESP32**: Mỗi thiết bị chiếm khoảng 1-2KB RAM, ESP32 có 320KB RAM
-- **Khuyến nghị**: 5-10 thiết bị/Hub để đảm bảo hiệu suất tốt
+**A**: KhÃ´ng giá»›i háº¡n vá» máº·t lÃ½ thuyáº¿t, nhÆ°ng thá»±c táº¿ phá»¥ thuá»™c vÃ o:
+- **Pháº¡m vi IR**: 5-8m, thiáº¿t bá»‹ trong pháº¡m vi má»›i Ä‘iá»u khiá»ƒn Ä‘Æ°á»£c
+- **RAM cá»§a ESP32**: Má»—i thiáº¿t bá»‹ chiáº¿m khoáº£ng 1-2KB RAM, ESP32 cÃ³ 320KB RAM
+- **Khuyáº¿n nghá»‹**: 5-10 thiáº¿t bá»‹/Hub Ä‘á»ƒ Ä‘áº£m báº£o hiá»‡u suáº¥t tá»‘t
 
-### Q2: Tôi có thể điều khiển khi không có Internet?
+### Q2: TÃ´i cÃ³ thá»ƒ Ä‘iá»u khiá»ƒn khi khÃ´ng cÃ³ Internet?
 
-**A**: Hiện tại **không**. Hệ thống cần Internet để:
-- App kết nối Server
-- Server giao tiếp MQTT Broker
-- Hub nhận lệnh từ MQTT
+**A**: Hiá»‡n táº¡i **khÃ´ng**. Há»‡ thá»‘ng cáº§n Internet Ä‘á»ƒ:
+- App káº¿t ná»‘i Server
+- Server giao tiáº¿p MQTT Broker
+- Hub nháº­n lá»‡nh tá»« MQTT
 
-**Tương lai**: Sẽ phát triển chế độ Local Control (ESP-NOW) để điều khiển khi mất Internet.
+**TÆ°Æ¡ng lai**: Sáº½ phÃ¡t triá»ƒn cháº¿ Ä‘á»™ Local Control (ESP-NOW) Ä‘á»ƒ Ä‘iá»u khiá»ƒn khi máº¥t Internet.
 
-### Q3: Hub có tiêu tốn điện nhiều không?
+### Q3: Hub cÃ³ tiÃªu tá»‘n Ä‘iá»‡n nhiá»u khÃ´ng?
 
-**A**: Rất ít:
+**A**: Ráº¥t Ã­t:
 - **Idle**: ~0.5W (100mA @ 5V)
 - **Active**: ~1W (200mA @ 5V)
-- **Chi phí điện/tháng**: ~0.36 kWh = ~500 VNĐ (với giá 1.5k/kWh)
+- **Chi phÃ­ Ä‘iá»‡n/thÃ¡ng**: ~0.36 kWh = ~500 VNÄ (vá»›i giÃ¡ 1.5k/kWh)
 
-### Q4: Tôi có thể sử dụng ESP32 thường thay vì ESP32-S3?
+### Q4: TÃ´i cÃ³ thá»ƒ sá»­ dá»¥ng ESP32 thÆ°á»ng thay vÃ¬ ESP32-S3?
 
-**A**: **Có**, code tương thích với cả ESP32 và ESP32-S3. Chỉ cần thay đổi board trong `platformio.ini`:
+**A**: **CÃ³**, code tÆ°Æ¡ng thÃ­ch vá»›i cáº£ ESP32 vÃ  ESP32-S3. Chá»‰ cáº§n thay Ä‘á»•i board trong `platformio.ini`:
 
 ```ini
 [env:esp32]
@@ -840,27 +840,27 @@ platform = espressif32
 board = esp32dev
 ```
 
-### Q5: Làm thế nào để điều khiển từ xa (không cùng mạng LAN)?
+### Q5: LÃ m tháº¿ nÃ o Ä‘á»ƒ Ä‘iá»u khiá»ƒn tá»« xa (khÃ´ng cÃ¹ng máº¡ng LAN)?
 
-**A**: Có 3 cách:
+**A**: CÃ³ 3 cÃ¡ch:
 
-**Cách 1: Port Forwarding**
-- Vào router, forward port 5000 ra ngoài Internet
-- Truy cập qua IP public: `http://public-ip:5000`
-- **Lưu ý bảo mật**: Nên dùng HTTPS + authentication
+**CÃ¡ch 1: Port Forwarding**
+- VÃ o router, forward port 5000 ra ngoÃ i Internet
+- Truy cáº­p qua IP public: `http://public-ip:5000`
+- **LÆ°u Ã½ báº£o máº­t**: NÃªn dÃ¹ng HTTPS + authentication
 
-**Cách 2: VPN**
-- Tạo VPN server tại nhà (OpenVPN, WireGuard)
-- Kết nối VPN từ điện thoại
-- Truy cập server qua IP LAN như bình thường
+**CÃ¡ch 2: VPN**
+- Táº¡o VPN server táº¡i nhÃ  (OpenVPN, WireGuard)
+- Káº¿t ná»‘i VPN tá»« Ä‘iá»‡n thoáº¡i
+- Truy cáº­p server qua IP LAN nhÆ° bÃ¬nh thÆ°á»ng
 
-**Cách 3: Cloud Hosting**
-- Deploy server lên cloud (AWS, GCP, Azure, DigitalOcean)
-- Hub và App đều kết nối đến cloud server
+**CÃ¡ch 3: Cloud Hosting**
+- Deploy server lÃªn cloud (AWS, GCP, Azure, DigitalOcean)
+- Hub vÃ  App Ä‘á»u káº¿t ná»‘i Ä‘áº¿n cloud server
 
-### Q6: Tôi có thể dùng MQTT Broker riêng thay vì HiveMQ Cloud?
+### Q6: TÃ´i cÃ³ thá»ƒ dÃ¹ng MQTT Broker riÃªng thay vÃ¬ HiveMQ Cloud?
 
-**A**: **Có**, cài đặt Mosquitto:
+**A**: **CÃ³**, cÃ i Ä‘áº·t Mosquitto:
 
 **Linux:**
 ```bash
@@ -869,7 +869,7 @@ sudo systemctl start mosquitto
 sudo systemctl enable mosquitto
 ```
 
-**Cấu hình TLS (tùy chọn):**
+**Cáº¥u hÃ¬nh TLS (tÃ¹y chá»n):**
 ```bash
 sudo nano /etc/mosquitto/conf.d/default.conf
 ```
@@ -882,71 +882,71 @@ keyfile /etc/mosquitto/certs/server.key
 require_certificate false
 ```
 
-**Cập nhật config trong firmware và server:**
-- `MQTT_HOST`: IP của server Mosquitto
-- `MQTT_PORT`: 1883 (no TLS) hoặc 8883 (TLS)
+**Cáº­p nháº­t config trong firmware vÃ  server:**
+- `MQTT_HOST`: IP cá»§a server Mosquitto
+- `MQTT_PORT`: 1883 (no TLS) hoáº·c 8883 (TLS)
 
-### Q7: Làm sao để backup và restore dữ liệu?
+### Q7: LÃ m sao Ä‘á»ƒ backup vÃ  restore dá»¯ liá»‡u?
 
-**A**: Xem mục [4.7. Sao lưu & Khôi phục](#47-sao-lưu--khôi-phục)
+**A**: Xem má»¥c [4.7. Sao lÆ°u & KhÃ´i phá»¥c](#47-sao-lÆ°u--khÃ´i-phá»¥c)
 
-### Q8: Hub của tôi bị treo, làm thế nào để reset?
+### Q8: Hub cá»§a tÃ´i bá»‹ treo, lÃ m tháº¿ nÃ o Ä‘á»ƒ reset?
 
 **A**: 
 
 **Software Reset:**
-- Nhấn nút Reset trên Hub 1 lần (ngắn)
-- Hub sẽ khởi động lại
+- Nháº¥n nÃºt Reset trÃªn Hub 1 láº§n (ngáº¯n)
+- Hub sáº½ khá»Ÿi Ä‘á»™ng láº¡i
 
 **Factory Reset:**
-- Nhấn giữ nút Reset 10 giây
-- LED nháy nhanh
-- Hub xóa cấu hình WiFi và MQTT, trở về trạng thái ban đầu
+- Nháº¥n giá»¯ nÃºt Reset 10 giÃ¢y
+- LED nhÃ¡y nhanh
+- Hub xÃ³a cáº¥u hÃ¬nh WiFi vÃ  MQTT, trá»Ÿ vá» tráº¡ng thÃ¡i ban Ä‘áº§u
 
 **Re-flash Firmware:**
-- Nếu firmware bị lỗi, nạp lại firmware qua USB:
+- Náº¿u firmware bá»‹ lá»—i, náº¡p láº¡i firmware qua USB:
   ```bash
   pio run --target upload
   ```
 
-### Q9: Tôi có thể tích hợp với Google Home / Alexa không?
+### Q9: TÃ´i cÃ³ thá»ƒ tÃ­ch há»£p vá»›i Google Home / Alexa khÃ´ng?
 
-**A**: **Chưa có sẵn**, nhưng có thể phát triển:
+**A**: **ChÆ°a cÃ³ sáºµn**, nhÆ°ng cÃ³ thá»ƒ phÃ¡t triá»ƒn:
 
 **Google Home:**
-- Sử dụng Google Assistant SDK
-- Tạo Smart Home Action
-- Map lệnh voice → REST API
+- Sá»­ dá»¥ng Google Assistant SDK
+- Táº¡o Smart Home Action
+- Map lá»‡nh voice â†’ REST API
 
 **Alexa:**
-- Sử dụng Alexa Skills Kit
-- Tạo Custom Skill
-- Map intent → REST API
+- Sá»­ dá»¥ng Alexa Skills Kit
+- Táº¡o Custom Skill
+- Map intent â†’ REST API
 
 **IFTTT:**
-- Tạo webhook trong server
-- Tích hợp IFTTT applet
-- VD: "Alexa, trigger đi ngủ" → IFTTT → Server → Scene
+- Táº¡o webhook trong server
+- TÃ­ch há»£p IFTTT applet
+- VD: "Alexa, trigger Ä‘i ngá»§" â†’ IFTTT â†’ Server â†’ Scene
 
-### Q10: Làm thế nào để thêm hỗ trợ giao thức IR mới?
+### Q10: LÃ m tháº¿ nÃ o Ä‘á»ƒ thÃªm há»— trá»£ giao thá»©c IR má»›i?
 
-**A**: Thư viện IRremoteESP8266 hỗ trợ rất nhiều giao thức. Nếu giao thức của bạn chưa có:
+**A**: ThÆ° viá»‡n IRremoteESP8266 há»— trá»£ ráº¥t nhiá»u giao thá»©c. Náº¿u giao thá»©c cá»§a báº¡n chÆ°a cÃ³:
 
-1. **Học dưới dạng RAW data** (khuyến nghị):
-   - Hệ thống tự động lưu raw timing data
-   - Phát lại chính xác như remote gốc
+1. **Há»c dÆ°á»›i dáº¡ng RAW data** (khuyáº¿n nghá»‹):
+   - Há»‡ thá»‘ng tá»± Ä‘á»™ng lÆ°u raw timing data
+   - PhÃ¡t láº¡i chÃ­nh xÃ¡c nhÆ° remote gá»‘c
 
-2. **Thêm giao thức mới vào IRremoteESP8266**:
+2. **ThÃªm giao thá»©c má»›i vÃ o IRremoteESP8266**:
    - Fork repo: https://github.com/crankyoldgit/IRremoteESP8266
-   - Phân tích protocol của thiết bị
+   - PhÃ¢n tÃ­ch protocol cá»§a thiáº¿t bá»‹
    - Implement encode/decode functions
-   - Tạo Pull Request
+   - Táº¡o Pull Request
 
 ---
 
-## 7. LIÊN HỆ & HỖ TRỢ
+## 7. LIÃŠN Há»† & Há»– TRá»¢
 
-### 7.1. Thông tin liên hệ
+### 7.1. ThÃ´ng tin liÃªn há»‡
 
 - **Email**: support@smartir.com
 - **Website**: https://smartir.com
@@ -954,45 +954,45 @@ require_certificate false
 - **Facebook**: https://facebook.com/smartir
 - **Zalo**: 0123456789
 
-### 7.2. Báo lỗi (Bug Report)
+### 7.2. BÃ¡o lá»—i (Bug Report)
 
-Nếu gặp lỗi, vui lòng tạo issue trên GitHub với thông tin:
+Náº¿u gáº·p lá»—i, vui lÃ²ng táº¡o issue trÃªn GitHub vá»›i thÃ´ng tin:
 
-1. **Mô tả lỗi**: Lỗi gì xảy ra?
-2. **Các bước tái hiện**: Làm thế nào để tái hiện lỗi?
-3. **Kết quả mong đợi**: Bạn mong đợi điều gì xảy ra?
-4. **Môi trường**: 
-   - Phiên bản firmware
-   - Phiên bản app
+1. **MÃ´ táº£ lá»—i**: Lá»—i gÃ¬ xáº£y ra?
+2. **CÃ¡c bÆ°á»›c tÃ¡i hiá»‡n**: LÃ m tháº¿ nÃ o Ä‘á»ƒ tÃ¡i hiá»‡n lá»—i?
+3. **Káº¿t quáº£ mong Ä‘á»£i**: Báº¡n mong Ä‘á»£i Ä‘iá»u gÃ¬ xáº£y ra?
+4. **MÃ´i trÆ°á»ng**: 
+   - PhiÃªn báº£n firmware
+   - PhiÃªn báº£n app
    - Model smartphone
-5. **Log**: Serial Monitor log (nếu có)
-6. **Screenshot**: Ảnh chụp màn hình (nếu liên quan đến UI)
+5. **Log**: Serial Monitor log (náº¿u cÃ³)
+6. **Screenshot**: áº¢nh chá»¥p mÃ n hÃ¬nh (náº¿u liÃªn quan Ä‘áº¿n UI)
 
-### 7.3. Đóng góp (Contribution)
+### 7.3. ÄÃ³ng gÃ³p (Contribution)
 
-Chúng tôi rất hoan nghênh sự đóng góp từ cộng đồng!
+ChÃºng tÃ´i ráº¥t hoan nghÃªnh sá»± Ä‘Ã³ng gÃ³p tá»« cá»™ng Ä‘á»“ng!
 
-**Cách đóng góp:**
+**CÃ¡ch Ä‘Ã³ng gÃ³p:**
 
 1. Fork repository
-2. Tạo branch mới: `git checkout -b feature/amazing-feature`
+2. Táº¡o branch má»›i: `git checkout -b feature/amazing-feature`
 3. Commit changes: `git commit -m 'Add amazing feature'`
 4. Push to branch: `git push origin feature/amazing-feature`
-5. Tạo Pull Request
+5. Táº¡o Pull Request
 
-**Các lĩnh vực cần đóng góp:**
-- 🐛 Sửa lỗi
-- ✨ Tính năng mới
-- 📝 Cải thiện tài liệu
-- 🌍 Dịch sang ngôn ngữ khác
-- 🧪 Viết tests
-- 🎨 Cải thiện UI/UX
+**CÃ¡c lÄ©nh vá»±c cáº§n Ä‘Ã³ng gÃ³p:**
+- ðŸ› Sá»­a lá»—i
+- âœ¨ TÃ­nh nÄƒng má»›i
+- ðŸ“ Cáº£i thiá»‡n tÃ i liá»‡u
+- ðŸŒ Dá»‹ch sang ngÃ´n ngá»¯ khÃ¡c
+- ðŸ§ª Viáº¿t tests
+- ðŸŽ¨ Cáº£i thiá»‡n UI/UX
 
 ---
 
-## 8. GIẤY PHÉP & BẢN QUYỀN
+## 8. GIáº¤Y PHÃ‰P & Báº¢N QUYá»€N
 
-Dự án này được phát hành dưới giấy phép **MIT License**.
+Dá»± Ã¡n nÃ y Ä‘Æ°á»£c phÃ¡t hÃ nh dÆ°á»›i giáº¥y phÃ©p **MIT License**.
 
 ```
 MIT License
@@ -1020,13 +1020,13 @@ SOFTWARE.
 
 ---
 
-**Phiên bản tài liệu**: 1.0  
-**Ngày cập nhật**: 28/01/2026  
-**Tác giả**: SmartIR Team
+**PhiÃªn báº£n tÃ i liá»‡u**: 1.0  
+**NgÃ y cáº­p nháº­t**: 28/01/2026  
+**TÃ¡c giáº£**: SmartIR Team
 
 ---
 
-**Cảm ơn bạn đã sử dụng hệ thống SmartIR! 🎉**
+**Cáº£m Æ¡n báº¡n Ä‘Ã£ sá»­ dá»¥ng há»‡ thá»‘ng SmartIR! ðŸŽ‰**
 
 ## 9. VOICE DEMO (ESP32-S3)
 
@@ -1060,3 +1060,4 @@ pio run -t uploadfs
 3. Noi `tat dieu hoa` -> firmware phat `tat.wav` va day command `demo.power` vao queue IR.
 
 Nguong nhan dang: `0.6`, cooldown: `1500ms`.
+
